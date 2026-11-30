@@ -2,7 +2,7 @@ import { readFile, access } from 'node:fs/promises';
 import path from 'node:path';
 
 const root = path.resolve('dist');
-const pages = ['', 'features/', 'android/', 'faq/', 'privacy/'];
+const pages = ['', 'features/', 'android/', 'faq/', 'terms/', 'privacy/'];
 const base = process.env.VERCEL ? '/' : '/Toki-Landing/';
 const htmlByPage = new Map();
 for (const page of pages) htmlByPage.set(page, await readFile(path.join(root, page, 'index.html'), 'utf8'));

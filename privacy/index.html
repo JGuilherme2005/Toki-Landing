@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#111513">
-  <meta name="description" content="Learn how Sylviae keeps core focus tools local by default and when connected services need the internet.">
+  <meta name="description" content="Learn how Sylviae keeps core focus tools local by default, uses encrypted storage, and manages connected services.">
   <meta property="og:locale" content="en_US">
-  <meta property="og:title" content="Privacy | Sylviae">
-  <meta property="og:description" content="Learn how Sylviae keeps core focus tools local by default and when connected services need the internet.">
+  <meta property="og:title" content="Privacy Policy | Sylviae">
+  <meta property="og:description" content="Learn how Sylviae keeps core focus tools local by default, uses encrypted storage, and manages connected services.">
   <meta property="og:site_name" content="Sylviae">
   <meta property="og:url" content="https://www.sylviae.space/privacy/">
   <meta property="og:image" content="https://www.sylviae.space/assets/og-sylviae.jpg">
@@ -16,8 +16,8 @@
   <meta property="og:image:alt" content="Sylviae Moonlit Pond: illustrated frog reading on a floating lily pad surrounded by fireflies">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Privacy | Sylviae">
-  <meta name="twitter:description" content="Learn how Sylviae keeps core focus tools local by default and when connected services need the internet.">
+  <meta name="twitter:title" content="Privacy Policy | Sylviae">
+  <meta name="twitter:description" content="Learn how Sylviae keeps core focus tools local by default, uses encrypted storage, and manages connected services.">
   <meta name="twitter:image" content="https://www.sylviae.space/assets/og-sylviae.jpg">
   <meta name="twitter:image:alt" content="Sylviae Moonlit Pond: illustrated frog reading on a floating lily pad surrounded by fireflies">
   <link rel="canonical" href="https://www.sylviae.space/privacy/">
@@ -25,7 +25,8 @@
   <link rel="stylesheet" href="/assets/site-core.css">
   <link rel="stylesheet" href="/assets/landing-polish.css">
   <link rel="stylesheet" href="/assets/multipage.css">
-  <title>Privacy | Sylviae</title>
+  <link rel="stylesheet" href="/assets/legal.css">
+  <title>Privacy Policy | Sylviae</title>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -40,7 +41,7 @@
       {
         "@type": "ListItem",
         "position": 2,
-        "name": "Privacy",
+        "name": "Privacy Policy",
         "item": "https://www.sylviae.space/privacy/"
       }
     ]
@@ -51,11 +52,419 @@
   <!-- site-header -->
   <div class="page">
     <main id="main">
-<header class="inner-hero shell"><span class="story-num">LOCAL BY DEFAULT</span><h1>Your focus stays yours.</h1><p>The core timer, tasks, history, blocker preferences, and offline tracks stay on your device.</p></header>
-<section class="inner-section shell privacy-story"><div><span class="story-num">01 / ON DEVICE</span><h2>Start without an account.</h2><p>Core Windows tools work locally. Your tasks and session history are saved on your device, not in a cloud account.</p></div><div><span class="story-num">02 / WHEN YOU CONNECT</span><h2>Choose what reaches out.</h2><p>Cloud task imports and streaming audio need the internet. Connected services are contacted when you choose to use them. Windows integration credentials use protected local storage.</p></div><div><span class="story-num">03 / QUIET BY DESIGN</span><h2>No attention market.</h2><p>Sylviae is not built around advertising or selling your attention.</p></div></section></main>
+      <header class="legal-page-header shell">
+        <span class="story-num">LOCAL BY DEFAULT</span>
+        <h1>Your focus stays yours.</h1>
+        <div class="legal-meta-strip">
+          <span class="draft-badge">DRAFT FOR LEGAL REVIEW</span>
+          <time datetime="2026-11-30">Last updated: November 30, 2026</time>
+          <span>Effective: November 30, 2026</span>
+        </div>
+        <p class="legal-intro-lead">
+          The core timer, tasks, history, blocker preferences, and offline tracks stay on your device.
+        </p>
+      </header>
+
+      <div class="shell legal-layout">
+        <!-- Desktop Sticky Table of Contents -->
+        <aside class="legal-sidebar" aria-label="Table of contents navigation">
+          <div class="legal-toc-title">Table of contents</div>
+          <nav class="legal-toc-nav legal-toc" aria-label="Privacy policy sections">
+            <ul>
+              <li><a href="#principles">Core Principles</a></li>
+              <li><a href="#overview">1. Overview &amp; Architecture</a></li>
+              <li><a href="#local-data">2. On-Device Local Data</a></li>
+              <li><a href="#cloud-data">3. Cloud Account Data</a></li>
+              <li><a href="#integrations">4. Third-Party Integrations</a></li>
+              <li><a href="#analytics">5. Website Analytics</a></li>
+              <li><a href="#use-of-information">6. How We Use Information</a></li>
+              <li><a href="#legal-bases">7. Legal Bases (GDPR &amp; LGPD)</a></li>
+              <li><a href="#processors">8. Data Processors</a></li>
+              <li><a href="#security">9. Storage &amp; Encryption</a></li>
+              <li><a href="#cookies">10. Cookies &amp; Storage</a></li>
+              <li><a href="#retention-and-deletion">11. Retention &amp; Deletion</a></li>
+              <li><a href="#international-transfers">12. International Transfers</a></li>
+              <li><a href="#your-rights">13. Your Privacy Rights</a></li>
+              <li><a href="#children">14. Children&rsquo;s Privacy</a></li>
+              <li><a href="#changes-to-policy">15. Changes to This Policy</a></li>
+              <li><a href="#contact">16. Contact &amp; Controller</a></li>
+            </ul>
+          </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <article class="legal-prose">
+          <!-- Mobile Collapsible Table of Contents -->
+          <details class="legal-toc-mobile">
+            <summary>
+              <span>Table of contents</span>
+              <svg class="toc-chevron" viewBox="0 0 24 24" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </summary>
+            <nav class="legal-toc-mobile-list" aria-label="Mobile table of contents">
+              <a href="#principles">Core Principles</a>
+              <a href="#overview">1. Overview &amp; Architecture</a>
+              <a href="#local-data">2. On-Device Local Data</a>
+              <a href="#cloud-data">3. Cloud Account Data</a>
+              <a href="#integrations">4. Third-Party Integrations</a>
+              <a href="#analytics">5. Website Analytics</a>
+              <a href="#use-of-information">6. How We Use Information</a>
+              <a href="#legal-bases">7. Legal Bases (GDPR &amp; LGPD)</a>
+              <a href="#processors">8. Data Processors</a>
+              <a href="#security">9. Storage &amp; Encryption</a>
+              <a href="#cookies">10. Cookies &amp; Storage</a>
+              <a href="#retention-and-deletion">11. Retention &amp; Deletion</a>
+              <a href="#international-transfers">12. International Transfers</a>
+              <a href="#your-rights">13. Your Privacy Rights</a>
+              <a href="#children">14. Children&rsquo;s Privacy</a>
+              <a href="#changes-to-policy">15. Changes to This Policy</a>
+              <a href="#contact">16. Contact &amp; Controller</a>
+            </nav>
+          </details>
+
+          <!-- Preserved Core 3-Story Highlights Grid -->
+          <section id="principles" aria-labelledby="heading-principles" class="legal-story">
+            <h2 id="heading-principles">
+              Core Principles
+              <a class="heading-anchor" href="#principles" aria-label="Link to Core Principles">#</a>
+            </h2>
+            <div class="privacy-highlights-grid">
+              <div class="privacy-highlight-card">
+                <span class="story-num">01 / ON DEVICE</span>
+                <h3>Start without an account.</h3>
+                <p>Core Windows tools work locally. Your tasks and session history are saved on your device, not in a cloud account.</p>
+              </div>
+              <div class="privacy-highlight-card">
+                <span class="story-num">02 / WHEN YOU CONNECT</span>
+                <h3>Choose what reaches out.</h3>
+                <p>Cloud task imports and streaming audio need the internet. Connected services are contacted when you choose to use them. Windows integration credentials use protected local storage.</p>
+              </div>
+              <div class="privacy-highlight-card">
+                <span class="story-num">03 / QUIET BY DESIGN</span>
+                <h3>No attention market.</h3>
+                <p>Sylviae is not built around advertising or selling your attention.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Legal Review Banner -->
+          <div class="legal-notice-box" role="note">
+            <h2>Notice: Draft for Legal Review</h2>
+            <p>
+              This Privacy Policy is a draft prepared for formal legal review and does not constitute legal advice. Product and operational details should be checked before publication.
+            </p>
+          </div>
+
+          <!-- Section 1 -->
+          <section id="overview" aria-labelledby="heading-overview">
+            <h2 id="heading-overview">
+              1. Overview &amp; Architecture
+              <a class="heading-anchor" href="#overview" aria-label="Link to Section 1">#</a>
+            </h2>
+            <p>
+              This Privacy Policy describes how Sylviae (&ldquo;we&rdquo;, &ldquo;us&rdquo;, or &ldquo;our&rdquo;) handles personal data when you interact with the Sylviae application across Windows desktop, iOS, Android, and our website at <a href="https://www.sylviae.space/" class="text-link">https://www.sylviae.space/</a>.
+            </p>
+            <p>
+              Sylviae is built around a local-first philosophy. Our core desktop and mobile focus tools are engineered to execute on your machine without requiring an account or sending telemetry back to us. Telemetry frameworks, tracking scripts, and behavioral ad trackers have been deliberately excluded from our client code.
+            </p>
+          </section>
+
+          <!-- Section 2 -->
+          <section id="local-data" aria-labelledby="heading-local-data">
+            <h2 id="heading-local-data">
+              2. On-Device Local Data
+              <a class="heading-anchor" href="#local-data" aria-label="Link to Section 2">#</a>
+            </h2>
+            <p>
+              When you use Sylviae without a cloud account (in local/guest mode), the following data is processed and stored exclusively on your local device:
+            </p>
+            <ul>
+              <li><strong>Timer Records &amp; Session Logs:</strong> Duration of focus blocks, break intervals, completed Pomodoro cycles, and calculated daily streaks;</li>
+              <li><strong>Task Lists:</strong> Local task names, completion timestamps, priority ordering, and associated notes;</li>
+              <li><strong>Distraction Blocker Rules:</strong> User-selected process names and website domains configured for system blocking;</li>
+              <li><strong>Audio &amp; Ambience Preferences:</strong> Volume levels, selected soundscapes, and offline track configurations;</li>
+              <li><strong>Application Preferences:</strong> Window dimensions, theme preferences, and user interface options.</li>
+            </ul>
+            <p>
+              This data remains on your physical storage drive and is never transmitted to Sylviae servers.
+            </p>
+          </section>
+
+          <!-- Section 3 -->
+          <section id="cloud-data" aria-labelledby="heading-cloud-data">
+            <h2 id="heading-cloud-data">
+              3. Cloud Account Data
+              <a class="heading-anchor" href="#cloud-data" aria-label="Link to Section 3">#</a>
+            </h2>
+            <p>
+              Creating an account is completely optional. If you choose to enable cross-device synchronization between your desktop and mobile devices, we collect and store:
+            </p>
+            <ul>
+              <li><strong>Account Identifiers:</strong> Your email address and a securely salted/hashed password, or unique OAuth identifier when authenticating via Google Sign-In;</li>
+              <li><strong>Synchronized State:</strong> Focus session summaries, active task states, and streak counters to ensure parity across your connected devices;</li>
+              <li><strong>Authentication Tokens:</strong> Secure session tokens issued by our cloud backend (Supabase) to maintain your login session.</li>
+            </ul>
+          </section>
+
+          <!-- Section 4 -->
+          <section id="integrations" aria-labelledby="heading-integrations">
+            <h2 id="heading-integrations">
+              4. Third-Party Integrations &amp; OAuth Broker
+              <a class="heading-anchor" href="#integrations" aria-label="Link to Section 4">#</a>
+            </h2>
+            <p>
+              Sylviae allows you to connect optional third-party productivity and audio services (Notion, Todoist, Google Calendar, and Spotify) to import tasks or play focus music. To protect your credentials:
+            </p>
+            <ul>
+              <li><strong>OAuth Broker Isolation:</strong> Authorizations are mediated via our secure Cloudflare Worker broker (<code>toki-oauth.toki-oauth.workers.dev</code> or custom domain) using HTTPS. Third-party client secrets never touch client application code;</li>
+              <li><strong>Token Encryption:</strong> OAuth tokens stored in the cloud are encrypted with AES-256-GCM. On Windows desktop, local integration credentials and tokens are safeguarded using Windows DPAPI (<code>safeStorage</code>);</li>
+              <li><strong>Limited Scopes:</strong> We request only the minimal permissions necessary to import tasks or control playback. We do not inspect unrelated documents or calendars.</li>
+            </ul>
+          </section>
+
+          <!-- Section 5 -->
+          <section id="analytics" aria-labelledby="heading-analytics">
+            <h2 id="heading-analytics">
+              5. Website Analytics
+              <a class="heading-anchor" href="#analytics" aria-label="Link to Section 5">#</a>
+            </h2>
+            <p>
+              On our public marketing website (<a href="https://www.sylviae.space/" class="text-link">https://www.sylviae.space/</a>), we may use privacy-first analytics powered by <strong>Plausible Analytics</strong> (self-hosted or cloud):
+            </p>
+            <ul>
+              <li>Plausible does not use cookies, persistent identifiers, or cross-site tracking;</li>
+              <li>It does not collect personal data or IP addresses (all metrics are anonymized and aggregated);</li>
+              <li>Metrics measured include aggregate page views, referrer domains, device types, and download button clicks;</li>
+              <li>No tracking or analytics scripts exist within the Sylviae desktop application binaries.</li>
+            </ul>
+          </section>
+
+          <!-- Section 6 -->
+          <section id="use-of-information" aria-labelledby="heading-use">
+            <h2 id="heading-use">
+              6. How We Use Information
+              <a class="heading-anchor" href="#use-of-information" aria-label="Link to Section 6">#</a>
+            </h2>
+            <p>
+              We process personal information solely for the following operational purposes:
+            </p>
+            <ul>
+              <li>To provide, operate, and maintain Sylviae focus features;</li>
+              <li>To synchronize tasks and session streaks across devices when you opt into cloud accounts;</li>
+              <li>To facilitate user-authorized integrations with Notion, Todoist, Google Calendar, or Spotify;</li>
+              <li>To process security alerts, authentication confirmations, and password resets;</li>
+              <li>To respond to customer support inquiries submitted to <a href="mailto:regobarbosaj@gmail.com" class="text-link">regobarbosaj@gmail.com</a>;</li>
+              <li>To detect and prevent unauthorized access or abuse of our cloud APIs.</li>
+            </ul>
+            <p>
+              We do not sell, rent, monetize, or trade your personal data. We do not use your task content or focus habits to train machine learning models or display targeted advertising.
+            </p>
+          </section>
+
+          <!-- Section 7 -->
+          <section id="legal-bases" aria-labelledby="heading-legal-bases">
+            <h2 id="heading-legal-bases">
+              7. Legal Bases (GDPR &amp; LGPD)
+              <a class="heading-anchor" href="#legal-bases" aria-label="Link to Section 7">#</a>
+            </h2>
+            <p>
+              If you reside in the European Economic Area (EEA), United Kingdom, or Brazil (under LGPD - Lei Geral de Prote&ccedil;&atilde;o de Dados), we process your personal data under the following legal bases:
+            </p>
+            <ul>
+              <li><strong>Performance of a Contract (Art. 6(1)(b) GDPR / Art. 7(V) LGPD):</strong> Providing account access, authentication, and cross-device sync as agreed under our Terms of Service;</li>
+              <li><strong>Consent (Art. 6(1)(a) GDPR / Art. 7(I) LGPD):</strong> When you explicitly connect third-party integrations (Notion, Spotify, etc.);</li>
+              <li><strong>Legitimate Interests (Art. 6(1)(f) GDPR / Art. 7(IX) LGPD):</strong> Protecting our cloud infrastructure against abuse and analyzing aggregated, non-personal website traffic;</li>
+              <li><strong>Legal Obligation (Art. 6(1)(c) GDPR / Art. 7(II) LGPD):</strong> Complying with applicable legal, accounting, or regulatory requirements.</li>
+            </ul>
+          </section>
+
+          <!-- Section 8 -->
+          <section id="processors" aria-labelledby="heading-processors">
+            <h2 id="heading-processors">
+              8. Data Processors &amp; Sub-processors
+              <a class="heading-anchor" href="#processors" aria-label="Link to Section 8">#</a>
+            </h2>
+            <p>
+              We work with trusted third-party service providers who assist in operating our infrastructure. These processors are contractually bound to process data only according to our instructions and under strict confidentiality:
+            </p>
+            <div class="legal-table-wrapper">
+              <table class="legal-table">
+                <thead>
+                  <tr>
+                    <th>Service / Entity</th>
+                    <th>Role &amp; Purpose</th>
+                    <th>Location / Safeguards</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Supabase</strong></td>
+                    <td>Cloud database &amp; Auth (PostgreSQL, session tokens)</td>
+                    <td>USA / EU (Standard Contractual Clauses)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Cloudflare</strong></td>
+                    <td>OAuth broker (Workers), CDN, and DNS security</td>
+                    <td>Global (Enterprise Data Protection)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Plausible Analytics</strong></td>
+                    <td>Cookie-less aggregate marketing website metrics</td>
+                    <td>EU (Strict GDPR Compliance)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Google LLC</strong></td>
+                    <td>Optional OAuth sign-in and Google Calendar import</td>
+                    <td>USA (Google Cloud Data Processing Addendum)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Microsoft / Apple</strong></td>
+                    <td>Desktop and iOS application distribution channels</td>
+                    <td>Store Platform Agreements</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Section 9 -->
+          <section id="security" aria-labelledby="heading-security">
+            <h2 id="heading-security">
+              9. Storage &amp; Encryption
+              <a class="heading-anchor" href="#security" aria-label="Link to Section 9">#</a>
+            </h2>
+            <p>
+              We implement comprehensive security controls to protect your data both in transit and at rest:
+            </p>
+            <ul>
+              <li><strong>Local OS Security (Windows DPAPI):</strong> Local installation secrets and cached credentials on Windows utilize <code>safeStorage</code> backed by Data Protection API (DPAPI) encryption;</li>
+              <li><strong>Cloud Token Encryption:</strong> Third-party integration tokens stored in our cloud broker are encrypted using industry-standard AES-256-GCM;</li>
+              <li><strong>Transport Security:</strong> All external API requests, sync operations, and authentication handoffs enforce modern Transport Layer Security (TLS 1.2 or higher);</li>
+              <li><strong>Process Isolation:</strong> Strict desktop renderer process isolation and context bridges prevent untrusted web content or embeds from accessing local system storage.</li>
+            </ul>
+          </section>
+
+          <!-- Section 10 -->
+          <section id="cookies" aria-labelledby="heading-cookies">
+            <h2 id="heading-cookies">
+              10. Cookies &amp; Local Storage
+              <a class="heading-anchor" href="#cookies" aria-label="Link to Section 10">#</a>
+            </h2>
+            <p>
+              <strong>No Tracking Cookies:</strong> Sylviae does not deploy advertising cookies, tracking pixels, or cross-site tracking technologies on our website or within our applications.
+            </p>
+            <p>
+              <strong>Essential Local Storage:</strong> The client applications and web handoff pages make use of local storage strictly for functional, non-advertising purposes (such as preserving temporary authentication handoff codes during login, local user theme preferences, and offline session caches).
+            </p>
+          </section>
+
+          <!-- Section 11 -->
+          <section id="retention-and-deletion" aria-labelledby="heading-retention">
+            <h2 id="heading-retention">
+              11. Data Retention &amp; Deletion
+              <a class="heading-anchor" href="#retention-and-deletion" aria-label="Link to Section 11">#</a>
+            </h2>
+            <p>
+              <strong>Local Data:</strong> Local session logs and tasks exist on your computer until you delete them within the app or uninstall Sylviae.
+            </p>
+            <p>
+              <strong>Cloud Account Data:</strong> If you created an account, your synchronized focus records and authentication credentials are retained while your account remains active.
+            </p>
+            <p>
+              <strong>Right to Delete:</strong> You may request complete erasure of your cloud account and all associated synchronized data at any time by emailing <a href="mailto:regobarbosaj@gmail.com" class="text-link">regobarbosaj@gmail.com</a>. We process verified deletion requests within thirty (30) days.
+            </p>
+          </section>
+
+          <!-- Section 12 -->
+          <section id="international-transfers" aria-labelledby="heading-transfers">
+            <h2 id="heading-transfers">
+              12. International Data Transfers
+              <a class="heading-anchor" href="#international-transfers" aria-label="Link to Section 12">#</a>
+            </h2>
+            <p>
+              Our cloud services and third-party processors (such as Supabase and Cloudflare) operate globally. Where personal data is transferred across international borders from the European Economic Area or Brazil to jurisdictions without an equivalent adequacy decision, transfers are safeguarded via Standard Contractual Clauses (SCCs) or equivalent recognized transfer mechanisms.
+            </p>
+          </section>
+
+          <!-- Section 13 -->
+          <section id="your-rights" aria-labelledby="heading-rights">
+            <h2 id="heading-rights">
+              13. Your Privacy Rights
+              <a class="heading-anchor" href="#your-rights" aria-label="Link to Section 13">#</a>
+            </h2>
+            <p>
+              Depending on your location, you may have statutory rights regarding your personal data under the GDPR, LGPD, California Consumer Privacy Act (CCPA), or similar laws, including:
+            </p>
+            <ul>
+              <li><strong>Access:</strong> The right to request confirmation of processing and copies of your personal data;</li>
+              <li><strong>Correction:</strong> The right to update inaccurate or incomplete account information;</li>
+              <li><strong>Erasure (Deletion):</strong> The right to request the permanent deletion of your cloud account and personal records;</li>
+              <li><strong>Restriction &amp; Objection:</strong> The right to object to or restrict specific processing operations;</li>
+              <li><strong>Data Portability:</strong> The right to receive your personal data in a structured, machine-readable format;</li>
+              <li><strong>Withdraw Consent:</strong> The right to disconnect integrated third-party accounts at any time.</li>
+            </ul>
+            <p>
+              To exercise any of these rights, please contact our privacy representative at <a href="mailto:regobarbosaj@gmail.com" class="text-link">regobarbosaj@gmail.com</a>. We do not discriminate against users for exercising their statutory privacy rights.
+            </p>
+          </section>
+
+          <!-- Section 14 -->
+          <section id="children" aria-labelledby="heading-children">
+            <h2 id="heading-children">
+              14. Children&rsquo;s Privacy
+              <a class="heading-anchor" href="#children" aria-label="Link to Section 14">#</a>
+            </h2>
+            <p>
+              Sylviae is not directed to children under 13 years of age (or under 16 where required by local law), and we do not knowingly collect personal information from children. If you believe a child has provided personal information to our cloud backend, please contact us immediately at <a href="mailto:regobarbosaj@gmail.com" class="text-link">regobarbosaj@gmail.com</a> so we can promptly delete the account and data.
+            </p>
+          </section>
+
+          <!-- Section 15 -->
+          <section id="changes-to-policy" aria-labelledby="heading-changes-policy">
+            <h2 id="heading-changes-policy">
+              15. Changes to This Policy
+              <a class="heading-anchor" href="#changes-to-policy" aria-label="Link to Section 15">#</a>
+            </h2>
+            <p>
+              We may update this Privacy Policy periodically to reflect enhancements to Sylviae, evolving security measures, or changes in legal regulations. When material modifications occur, we will update the &ldquo;Last updated&rdquo; timestamp at the top of this document. We encourage you to review this policy periodically.
+            </p>
+          </section>
+
+          <!-- Section 16 -->
+          <section id="contact" aria-labelledby="heading-contact-policy">
+            <h2 id="heading-contact-policy">
+              16. Contact &amp; Data Controller
+              <a class="heading-anchor" href="#contact" aria-label="Link to Section 16">#</a>
+            </h2>
+            <p>
+              The data controller responsible for the processing of your personal information is:
+            </p>
+            <ul>
+              <li><strong>Name:</strong> Sylviae</li>
+              <li><strong>Jurisdiction:</strong> Brazil</li>
+              <li><strong>Privacy Email:</strong> <a href="mailto:regobarbosaj@gmail.com" class="text-link">regobarbosaj@gmail.com</a></li>
+              <li><strong>Website:</strong> <a href="https://www.sylviae.space/" class="text-link">https://www.sylviae.space/</a></li>
+            </ul>
+          </section>
+        </article>
+      </div>
+    </main>
+
+    <!-- Floating Back to Top Button -->
+    <button type="button" class="back-to-top" id="backToTop" aria-label="Back to top">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <line x1="12" y1="19" x2="12" y2="5"></line>
+        <polyline points="5 12 12 5 19 12"></polyline>
+      </svg>
+      <span>Top</span>
+    </button>
+
     <!-- site-footer -->
   </div>
+
   <script type="module" src="/src/site-motion.js"></script>
   <script type="module" src="/src/analytics.js"></script>
+  <script type="module" src="/src/legal.js"></script>
 </body>
 </html>

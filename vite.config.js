@@ -27,6 +27,7 @@ export default defineConfig({
         features: 'features/index.html',
         android: 'android/index.html',
         faq: 'faq/index.html',
+        terms: 'terms/index.html',
         privacy: 'privacy/index.html'
       }
     }

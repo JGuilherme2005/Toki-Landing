@@ -34,7 +34,7 @@ async def main():
                             if 'error' in response: raise RuntimeError(response['error'])
                             return response.get('result', {})
                 await cmd('Page.enable')
-                for page in ('', 'features/', 'android/', 'faq/', 'privacy/', 'auth/callback/'):
+                for page in ('', 'features/', 'android/', 'faq/', 'terms/', 'privacy/', 'auth/callback/'):
                     for width in (375, 1440):
                         await cmd('Emulation.setDeviceMetricsOverride', {'width': width, 'height': 812, 'deviceScaleFactor': 1, 'mobile': width == 375})
                         await cmd('Page.navigate', {'url': f'http://127.0.0.1:4174/Toki-Landing/{page}'})

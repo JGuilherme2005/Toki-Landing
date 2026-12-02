@@ -8,7 +8,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "lint": "html-validate index.html features/index.html android/index.html faq/index.html privacy/index.html auth/callback/index.html",
+    "lint": "html-validate index.html features/index.html android/index.html faq/index.html terms/index.html privacy/index.html auth/callback/index.html",
     "check:assets": "bun scripts/check-assets.mjs",
     "check:links": "bun scripts/check-links.mjs",
     "test:callback": "node --test scripts/auth-callback.test.mjs",

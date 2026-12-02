@@ -1,7 +1,32 @@
 /* ─── LEGAL PAGES STYLES (/terms & /privacy) ────────────────────────── */
 
+/* Reading progress bar */
+.legal-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 60;
+  pointer-events: none;
+  background: transparent;
+}
+
+.legal-progress-bar {
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  transform: scaleX(var(--read-progress, 0));
+  background: linear-gradient(90deg, var(--accent) 0%, var(--gold) 100%);
+  box-shadow: 0 0 10px rgba(240, 199, 94, 0.35);
+  transition: transform 80ms linear;
+  will-change: transform;
+}
+
 /* Container and layout */
 .legal-page-header {
+  position: relative;
+  overflow: hidden;
   min-height: 400px;
   padding-block: clamp(80px, 11vw, 140px) 60px;
   display: flex;
@@ -10,6 +35,107 @@
   justify-content: center;
   border-bottom: 1px solid var(--quiet-line, rgba(143, 194, 122, 0.16));
 }
+
+.legal-page-header > *:not(.legal-pond-ambient) {
+  position: relative;
+  z-index: 1;
+}
+
+/* Subtle moonlit pond ambient glow & fireflies */
+.legal-pond-ambient {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.legal-pond-ambient::before {
+  content: "";
+  position: absolute;
+  top: -30%;
+  right: -8%;
+  width: min(520px, 70vw);
+  height: min(520px, 70vw);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(143, 194, 122, 0.08) 0%, rgba(240, 199, 94, 0.04) 38%, transparent 70%);
+  animation: legal-pond-breathe 10s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+
+.legal-firefly {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(240, 199, 94, 0.92) 0%, rgba(240, 199, 94, 0.34) 42%, transparent 74%);
+  opacity: 0.2;
+  will-change: transform, opacity;
+}
+
+.legal-firefly-1 {
+  top: 22%;
+  right: 14%;
+  width: 10px;
+  height: 10px;
+  animation: legal-firefly-a 9s ease-in-out infinite;
+}
+
+.legal-firefly-2 {
+  top: 58%;
+  right: 26%;
+  width: 7px;
+  height: 7px;
+  animation: legal-firefly-b 11.5s ease-in-out 1.4s infinite;
+}
+
+.legal-firefly-3 {
+  bottom: 18%;
+  right: 9%;
+  width: 9px;
+  height: 9px;
+  animation: legal-firefly-a 10.4s ease-in-out 2.8s infinite reverse;
+}
+
+@keyframes legal-pond-breathe {
+  0% { transform: translate3d(0, 0, 0) scale(0.96); opacity: 0.7; }
+  100% { transform: translate3d(-18px, 12px, 0) scale(1.06); opacity: 1; }
+}
+
+@keyframes legal-firefly-a {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(0.85); opacity: 0.22; }
+  40% { transform: translate3d(16px, -20px, 0) scale(1.15); opacity: 0.78; }
+  75% { transform: translate3d(-10px, -28px, 0) scale(0.92); opacity: 0.4; }
+}
+
+@keyframes legal-firefly-b {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(0.9); opacity: 0.18; }
+  50% { transform: translate3d(-20px, 14px, 0) scale(1.12); opacity: 0.74; }
+}
+
+/* Staggered hero entrance (never hides content if JS is off) */
+@keyframes legal-hero-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.legal-page-header .story-num,
+.legal-page-header h1,
+.legal-page-header .legal-meta-strip,
+.legal-page-header .legal-intro-lead,
+.legal-page-header > p {
+  animation: legal-hero-rise 520ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)) backwards;
+}
+
+.legal-page-header .story-num { animation-delay: 40ms; }
+.legal-page-header h1 { animation-delay: 110ms; }
+.legal-page-header .legal-meta-strip { animation-delay: 180ms; }
+.legal-page-header .legal-intro-lead { animation-delay: 250ms; }
+.legal-page-header > p:not(.legal-intro-lead) { animation-delay: 310ms; }
 
 .legal-page-header h1 {
   max-width: 900px;
@@ -78,12 +204,33 @@
 }
 
 .legal-toc-nav ul {
+  position: relative;
   list-style: none;
   padding: 0;
   margin: 0;
   display: flex;
   flex-direction: column;
   gap: 4px;
+}
+
+.legal-toc-indicator {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 2.5px;
+  height: 28px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--accent) 0%, var(--gold) 100%);
+  box-shadow: 0 0 10px rgba(143, 194, 122, 0.45);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(0, 0, 0);
+  transition: transform 280ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)), height 220ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)), opacity 180ms ease;
+  will-change: transform, height;
+}
+
+.legal-toc-indicator.is-ready {
+  opacity: 1;
 }
 
 .legal-toc-nav li {
@@ -99,7 +246,7 @@
   color: var(--muted);
   font-size: 13.5px;
   line-height: 1.45;
-  transition: all 160ms var(--ease-out, ease);
+  transition: color 180ms var(--ease-out, ease), background-color 180ms var(--ease-out, ease), border-color 180ms var(--ease-out, ease), transform 180ms var(--ease-out, ease);
   text-decoration: none;
 }
 
@@ -107,6 +254,7 @@
   color: var(--ink);
   background: rgba(239, 233, 220, 0.04);
   border-left-color: rgba(240, 199, 94, 0.4);
+  transform: translate3d(3px, 0, 0);
 }
 
 .legal-toc-nav a.is-active,
@@ -115,6 +263,11 @@
   font-weight: 600;
   border-left-color: var(--accent);
   background: rgba(143, 194, 122, 0.08);
+}
+
+.legal-toc-nav.has-indicator a.is-active,
+.legal-toc-nav.has-indicator a[aria-current="true"] {
+  border-left-color: transparent;
 }
 
 /* Mobile collapsible table of contents */
@@ -169,6 +322,21 @@
   gap: 8px;
 }
 
+.legal-toc-mobile[open] .legal-toc-mobile-list {
+  animation: legal-accordion-in 240ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)) both;
+}
+
+@keyframes legal-accordion-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
 .legal-toc-mobile-list a {
   display: block;
   padding: 8px 10px;
@@ -177,12 +345,14 @@
   font-size: 14px;
   line-height: 1.4;
   text-decoration: none;
+  transition: color 160ms ease, background-color 160ms ease, transform 160ms var(--ease-out, ease);
 }
 
 .legal-toc-mobile-list a:hover,
 .legal-toc-mobile-list a:focus-visible {
   color: var(--accent);
   background: rgba(143, 194, 122, 0.1);
+  transform: translate3d(3px, 0, 0);
 }
 
 /* Legal Content Body */
@@ -401,11 +571,50 @@
   border-radius: 14px;
   border: 1px solid var(--border-room, rgba(239, 233, 220, 0.1));
   background: var(--surface, #171c19);
-  transition: border-color 200ms ease;
+  transition: border-color 220ms var(--ease-out, ease), transform 220ms var(--ease-out, ease), box-shadow 220ms var(--ease-out, ease);
 }
 
 .privacy-highlight-card:hover {
-  border-color: rgba(240, 199, 94, 0.35);
+  border-color: rgba(240, 199, 94, 0.38);
+  transform: translate3d(0, -3px, 0);
+  box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.55), 0 1px 0 rgba(240, 199, 94, 0.14) inset;
+}
+
+/* Scroll reveal (only hidden when .js-motion is active and .legal-reveal is set) */
+.js-motion .legal-reveal {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition: opacity 480ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)), transform 480ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1));
+}
+
+.js-motion .legal-reveal.is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Anchor target highlight */
+.legal-prose section.is-targeted h2,
+.legal-story.is-targeted h2 {
+  animation: legal-target-flash 1.4s var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1));
+}
+
+@keyframes legal-target-flash {
+  0% {
+    color: var(--gold);
+    text-shadow: 0 0 18px rgba(240, 199, 94, 0.35);
+  }
+  100% {
+    color: var(--ink);
+    text-shadow: none;
+  }
+}
+
+.legal-table tbody tr {
+  transition: background-color 160ms ease;
+}
+
+.legal-table tbody tr:hover {
+  background: rgba(143, 194, 122, 0.04);
 }
 
 .privacy-highlight-card .story-num {
@@ -469,11 +678,36 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .legal-progress-bar,
+  .legal-pond-ambient::before,
+  .legal-firefly,
+  .legal-page-header .story-num,
+  .legal-page-header h1,
+  .legal-page-header .legal-meta-strip,
+  .legal-page-header .legal-intro-lead,
+  .legal-page-header > p,
+  .legal-toc-indicator,
+  .legal-toc-mobile[open] .legal-toc-mobile-list,
+  .legal-toc-mobile-list a,
+  .privacy-highlight-card,
+  .legal-reveal,
+  .legal-prose section.is-targeted h2,
+  .legal-story.is-targeted h2,
+  .legal-table tbody tr,
   .back-to-top,
   .legal-toc-mobile summary .toc-chevron,
   .heading-anchor,
   .legal-toc-nav a {
     transition: none !important;
     animation: none !important;
+  }
+
+  .js-motion .legal-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .legal-firefly {
+    opacity: 0.2 !important;
   }
 }

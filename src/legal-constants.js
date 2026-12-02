@@ -5,9 +5,7 @@ export const LEGAL_CONSTANTS = {
   GOVERNING_JURISDICTION: 'Brazil',
   CONTACT_EMAIL: 'regobarbosaj@gmail.com',
 
-  // Effective and last-updated dates
-  EFFECTIVE_DATE: 'November 30, 2026',
-  LAST_UPDATED: 'November 30, 2026',
+  LAST_UPDATED: 'December 2, 2026',
 
   // Product & Service references
   SERVICE_NAME: 'Sylviae',

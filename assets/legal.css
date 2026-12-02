@@ -31,19 +31,6 @@
   color: var(--muted);
 }
 
-.legal-meta-strip .draft-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 4px 10px;
-  border-radius: 6px;
-  background: rgba(240, 199, 94, 0.12);
-  border: 1px solid rgba(240, 199, 94, 0.35);
-  color: var(--gold);
-  font-weight: 500;
-  letter-spacing: 0.04em;
-}
-
 .legal-intro-lead {
   max-width: 70ch;
   margin-top: 24px;
@@ -292,33 +279,6 @@
 .heading-anchor:focus-visible {
   outline: 2px solid var(--gold);
   outline-offset: 2px;
-}
-
-/* Callout Box / Legal Review Note */
-.legal-notice-box {
-  border: 1px solid rgba(240, 199, 94, 0.35);
-  border-radius: 14px;
-  background: rgba(240, 199, 94, 0.06);
-  padding: 22px 26px;
-  margin-bottom: 44px;
-}
-
-.legal-notice-box h2,
-.legal-notice-box h3 {
-  font-size: 15px;
-  font-family: var(--font-body);
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  color: var(--gold);
-  margin-top: 0;
-  margin-bottom: 8px;
-}
-
-.legal-notice-box p {
-  font-size: 14px;
-  line-height: 1.6;
-  color: var(--ink-dim);
-  margin-bottom: 0;
 }
 
 /* Clearly marked placeholder pill */

@@ -1,4 +1,4 @@
-/** Owner-confirmed details for the draft Sylviae legal pages. */
+/** Owner-confirmed details for the Sylviae legal pages. */
 
 export const LEGAL_CONSTANTS = {
   ENTITY_NAME: 'Sylviae',

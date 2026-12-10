@@ -29,11 +29,12 @@
 
   <!-- Self-hosted, same files the native desktop app bundles (Syne Bold; JetBrains Mono Light/Medium; both OFL, see assets/fonts). -->
   <link rel="preload" href="assets/fonts/Syne-Bold.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/hero/frog-reading-poster.webp" as="image" type="image/webp" fetchpriority="high">
+  <link rel="preload" href="assets/hero/frog-arch-v2.webp" as="image" type="image/webp" fetchpriority="high">
 
   <link rel="stylesheet" href="assets/site-core.css">
   <link rel="stylesheet" href="assets/landing-polish.css">
   <link rel="stylesheet" href="assets/multipage.css">
+  <link rel="stylesheet" href="assets/pixel-site.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -156,18 +157,18 @@
           <a class="story-link" href="%BASE_URL%features/#focus">Learn more <span aria-hidden="true">&rarr;</span></a>
         </div>
         <figure class="story-visual focus-visual">
-          <div class="visual-crop"><picture><source media="(max-width: 1024px)" srcset="assets/app/mobile-today.webp" width="410" height="560"><img src="assets/app/native-today-1280.webp" srcset="assets/app/native-today-640.webp 640w, assets/app/native-today-1280.webp 1280w" sizes="(max-width: 700px) 900px, (max-width: 1400px) 75vw, 1050px" alt="Sylviae desktop workspace showing a 25 minute focus timer beside today's tasks" width="1582" height="900" loading="lazy" decoding="async"></picture></div>
+          <div class="visual-crop" data-window="TODAY"><picture><source media="(max-width: 1024px)" srcset="assets/app/mobile-today.webp" width="410" height="560"><img src="assets/app/native-today-1280.webp" srcset="assets/app/native-today-640.webp 640w, assets/app/native-today-1280.webp 1280w" sizes="(max-width: 700px) 900px, (max-width: 1400px) 75vw, 1050px" alt="Sylviae desktop workspace showing a 25 minute focus timer beside today's tasks" width="1582" height="900" loading="lazy" decoding="async"></picture></div>
         </figure>
       </section>
 
       <section class="story shell story-reverse" id="blocker" aria-labelledby="blocker-title">
         <div class="story-copy"><span class="story-num">02 / BLOCK</span><h2 id="blocker-title">Close the distractions.</h2><p>Selected sites and apps stay out of reach when a Windows focus session starts.</p><a class="story-link" href="%BASE_URL%features/#blocking">Learn more <span aria-hidden="true">&rarr;</span></a></div>
-        <figure class="story-visual blocker-visual"><div class="visual-crop"><picture><source media="(max-width: 1024px)" srcset="assets/app/mobile-blockers.webp" width="660" height="510"><img src="assets/app/native-blockers-1280.webp" srcset="assets/app/native-blockers-640.webp 640w, assets/app/native-blockers-1280.webp 1280w" sizes="(max-width: 700px) 900px, (max-width: 1400px) 75vw, 1050px" alt="Sylviae desktop Blockers screen with selected sites and apps" width="1582" height="1000" loading="lazy" decoding="async"></picture></div></figure>
+        <figure class="story-visual blocker-visual"><div class="visual-crop" data-window="BLOCKERS"><picture><source media="(max-width: 1024px)" srcset="assets/app/mobile-blockers.webp" width="660" height="510"><img src="assets/app/native-blockers-1280.webp" srcset="assets/app/native-blockers-640.webp 640w, assets/app/native-blockers-1280.webp 1280w" sizes="(max-width: 700px) 900px, (max-width: 1400px) 75vw, 1050px" alt="Sylviae desktop Blockers screen with selected sites and apps" width="1582" height="1000" loading="lazy" decoding="async"></picture></div></figure>
       </section>
 
       <section class="story shell" id="sounds" aria-labelledby="sounds-title">
         <div class="story-copy"><span class="story-num">03 / SOUND</span><h2 id="sounds-title">Let the room settle.</h2><p>Focus audio can follow the timer and fall silent during breaks.</p><a class="story-link" href="%BASE_URL%features/#sounds">Learn more <span aria-hidden="true">&rarr;</span></a></div>
-        <figure class="story-visual sounds-visual"><div class="visual-crop"><picture><source media="(max-width: 1024px)" srcset="assets/app/mobile-sounds.webp" width="660" height="382"><img src="assets/app/native-sounds-1280.webp" srcset="assets/app/native-sounds-640.webp 640w, assets/app/native-sounds-1280.webp 1280w" sizes="(max-width: 700px) 900px, (max-width: 1400px) 75vw, 1050px" alt="Sylviae desktop Sounds library with saved audio sources" width="1582" height="590" loading="lazy" decoding="async"></picture></div></figure>
+        <figure class="story-visual sounds-visual"><div class="visual-crop" data-window="SOUNDS"><picture><source media="(max-width: 1024px)" srcset="assets/app/mobile-sounds.webp" width="660" height="382"><img src="assets/app/native-sounds-1280.webp" srcset="assets/app/native-sounds-640.webp 640w, assets/app/native-sounds-1280.webp 1280w" sizes="(max-width: 700px) 900px, (max-width: 1400px) 75vw, 1050px" alt="Sylviae desktop Sounds library with saved audio sources" width="1582" height="590" loading="lazy" decoding="async"></picture></div></figure>
       </section>
 
       <section class="story shell story-mobile" id="mobile" aria-labelledby="mobile-title">
@@ -205,7 +206,7 @@
           </div>
           <figure class="feedback-vignette">
             <div class="visual-crop feedback-frog">
-              <img src="assets/hero/frog-break-3d.jpg" width="640" height="360" alt="Sylviae frog smiling with a warm cup of tea beside its book on a moonlit lily pad" loading="lazy" decoding="async">
+              <img src="/assets/hero/frog-break-3d-pixel.webp" width="640" height="360" alt="Sylviae frog smiling with a warm cup of tea beside its book on a moonlit lily pad" loading="lazy" decoding="async">
             </div>
             <figcaption>One jump at a time.</figcaption>
           </figure>

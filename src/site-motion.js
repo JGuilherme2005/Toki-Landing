@@ -286,3 +286,28 @@ if (!reduced.matches) {
     }, { passive: true });
   });
 }
+
+// Phone: testimonial row auto-advances in steps; pauses on touch/focus/hover and when hidden.
+(() => {
+  const row = document.querySelector('#feedback .feedback-group:not([aria-hidden="true"])');
+  const mobile = window.matchMedia('(max-width: 700px)');
+  if (!row) return;
+  let timer = 0; let hold = false; let resume = 0; let index = 0;
+  const cards = () => [...row.querySelectorAll('.feedback-card')];
+  const tick = () => {
+    if (hold || document.hidden || !mobile.matches || reduced.matches) return;
+    const list = cards(); if (list.length < 2) return;
+    index = (index + 1) % list.length;
+    row.scrollTo({ left: list[index].offsetLeft - row.offsetLeft - (row.clientWidth - list[index].clientWidth) / 2, behavior: 'auto' });
+  };
+  const pause = () => { hold = true; clearTimeout(resume); };
+  const later = () => { clearTimeout(resume); resume = setTimeout(() => { hold = false; }, 6000); };
+  ['touchstart', 'pointerdown', 'focusin', 'mouseenter'].forEach((e) => row.addEventListener(e, pause, { passive: true }));
+  ['touchend', 'pointerup', 'focusout', 'mouseleave'].forEach((e) => row.addEventListener(e, later, { passive: true }));
+  const sync = () => {
+    row.toggleAttribute('tabindex', mobile.matches);
+    if (mobile.matches) { row.setAttribute('tabindex', '0'); row.setAttribute('role', 'region'); row.setAttribute('aria-label', 'Testimonials'); }
+    clearInterval(timer); timer = mobile.matches && !reduced.matches ? setInterval(tick, 4200) : 0;
+  };
+  mobile.addEventListener('change', sync); sync();
+})();

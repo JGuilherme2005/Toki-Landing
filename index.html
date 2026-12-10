@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Sylviae is a calm focus workspace with a Pomodoro timer, tasks, site and app blocker, and focus audio — available for Windows on the Microsoft Store or direct download, and on the App Store &amp; Google Play.">
+  <meta name="description" content="Sylviae is a calm focus app with a Pomodoro timer, tasks, site and app blocker, and focus audio for Windows, iOS and Android.">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#111513">
   <meta property="og:locale" content="en_US">
-  <meta property="og:title" content="Sylviae — Calm Focus Timer, Tasks &amp; Distraction Blocker">
-  <meta property="og:description" content="Sylviae is a calm focus workspace with a Pomodoro timer, tasks, site and app blocker, and focus audio — available for Windows, iOS, and Android.">
+  <meta property="og:title" content="Sylviae app: calm focus timer, tasks &amp; distraction blocker">
+  <meta property="og:description" content="Sylviae is a calm focus app with a Pomodoro timer, tasks, site and app blocker, and focus audio for Windows, iOS and Android.">
   <meta property="og:site_name" content="Sylviae">
   <meta property="og:url" content="https://www.sylviae.space/">
   <meta property="og:image" content="https://www.sylviae.space/assets/og-sylviae.jpg">
@@ -17,8 +17,8 @@
   <meta property="og:image:alt" content="Sylviae Moonlit Pond: illustrated frog reading on a floating lily pad surrounded by fireflies">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Sylviae — Calm Focus Timer, Tasks &amp; Distraction Blocker">
-  <meta name="twitter:description" content="Sylviae is a calm focus workspace with a Pomodoro timer, tasks, site and app blocker, and focus audio — available for Windows, iOS, and Android.">
+  <meta name="twitter:title" content="Sylviae app: calm focus timer, tasks &amp; distraction blocker">
+  <meta name="twitter:description" content="Sylviae is a calm focus app with a Pomodoro timer, tasks, site and app blocker, and focus audio for Windows, iOS and Android.">
   <meta name="twitter:image" content="https://www.sylviae.space/assets/og-sylviae.jpg">
   <meta name="twitter:image:alt" content="Sylviae Moonlit Pond: illustrated frog reading on a floating lily pad surrounded by fireflies">
   <link rel="canonical" href="https://www.sylviae.space/">
@@ -27,7 +27,8 @@
   <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
   <link rel="icon" type="image/png" sizes="512x512" href="assets/icon.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <title>Sylviae — Calm Focus Timer, Tasks &amp; Distraction Blocker for Windows</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <title>Sylviae app: calm focus timer, tasks &amp; distraction blocker</title>
 
   <!-- Self-hosted, same files the native desktop app bundles (Syne Bold; JetBrains Mono Light/Medium; both OFL, see assets/fonts). -->
   <link rel="preload" href="assets/fonts/Syne-Bold.woff2" as="font" type="font/woff2" crossorigin>
@@ -45,7 +46,9 @@
         "@type": "WebSite",
         "@id": "https://www.sylviae.space/#website",
         "name": "Sylviae",
-        "alternateName": ["Sylviae App", "Sylviae Focus"],
+        "alternateName": "Sylviae app",
+        "inLanguage": "en",
+        "publisher": { "@id": "https://www.sylviae.space/#organization" },
         "url": "https://www.sylviae.space/"
       },
       {
@@ -53,14 +56,19 @@
         "@id": "https://www.sylviae.space/#organization",
         "name": "Sylviae",
         "url": "https://www.sylviae.space/",
-        "logo": "https://www.sylviae.space/assets/icon.png"
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.sylviae.space/assets/icon.png",
+          "width": 512,
+          "height": 512
+        }
       },
       {
         "@type": "SoftwareApplication",
         "@id": "https://www.sylviae.space/#software",
         "name": "Sylviae",
         "applicationCategory": "ProductivityApplication",
-        "operatingSystem": "Windows 10, Windows 11, Android, iOS",
+        "operatingSystem": "Windows, Android, iOS",
         "softwareVersion": "1.0.0",
         "offers": {
           "@type": "Offer",
@@ -70,7 +78,7 @@
         "downloadUrl": "https://github.com/JGuilherme2005/Toki-Landing/releases/download/v1.0.0/toki-setup-1.0.0.exe",
         "url": "https://www.sylviae.space/",
         "image": "https://www.sylviae.space/assets/og-sylviae.jpg",
-        "description": "Sylviae is a calm focus workspace with a Pomodoro timer, tasks, site and app blocker, and focus audio — available for Windows on the Microsoft Store or direct download, and on the App Store and Google Play.",
+        "description": "Sylviae is a calm focus workspace with a Pomodoro timer, tasks, site and app blocker, and focus audio — available for Windows, iOS and Android.",
         "publisher": {
           "@id": "https://www.sylviae.space/#organization"
         }
@@ -99,7 +107,7 @@
             "name": "Which devices are supported?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Sylviae is available for Windows 64-bit via the Microsoft Store or direct download from sylviae.space, and on mobile via the Apple App Store and Google Play Store."
+              "text": "Sylviae is available for Windows 64-bit via the Microsoft Store or direct download on this site, and on mobile via the Apple App Store and Google Play Store."
             }
           },
           {

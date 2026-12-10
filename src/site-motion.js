@@ -47,6 +47,10 @@ function attachTiltController(el) {
 
 const TILT_SELECTOR = '.pond-stage, .visual-crop, .phone-frame, .phone-gallery figure, .feedback-card';
 
+document.addEventListener('visibilitychange', () => {
+  document.documentElement.classList.toggle('site-hidden', document.hidden);
+});
+
 if (!reduced.matches && finePointer.matches) {
   document.querySelectorAll(TILT_SELECTOR).forEach(attachTiltController);
 }
@@ -69,6 +73,7 @@ if (!reduced.matches && 'IntersectionObserver' in window) {
   let pondVisible = false;
   if (pond) {
     const pondObserver = new IntersectionObserver(([entry]) => {
+      if (getComputedStyle(pond).display === 'none') return;
       pondVisible = entry.isIntersecting;
       if (entry.isIntersecting) {
         if (!pond.querySelector('source')) {

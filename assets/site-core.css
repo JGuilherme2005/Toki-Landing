@@ -217,13 +217,13 @@ video:focus-visible {
   width: 32px;
   height: 32px;
   border-radius: 0;
-
+}
 
 footer .brand img {
   width: 24px;
   height: 24px;
-
 }
+
 .nav-links {
   display: flex;
   align-items: center;

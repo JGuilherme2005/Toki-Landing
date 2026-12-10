@@ -303,14 +303,20 @@ footer.shell { padding-block:40px 46px; }
 /* hero frog: real 4-frame pixel sprite (open / breathe+page glow / blink / breathe+blink), no scaling, no overlays */
 .pond-stage {
   width:min(100%,492px); max-width:492px; height:auto; aspect-ratio:123/117; border:0; border-radius:0; box-shadow:none;
-  background:url('hero/frog-arch-sprite.webp') 0 0 / 400% 100% no-repeat; clip-path:none; transform:none; image-rendering:pixelated;
-  animation:frog-sprite 3.6s steps(1,end) infinite;
+  background:url('hero/frog-arch-water.webp') 0 0 / 400% 800% no-repeat; clip-path:none; transform:none; image-rendering:pixelated;
+  animation:frog-sprite 3.6s steps(1,end) infinite, water-sprite 2s steps(1,end) infinite;
 }
 .pond-stage::before,.pond-stage::after { content:none !important; display:none !important; }
+/* sheet: columns = frog state (open / breathe / blink / breathe+blink), rows = 8 water phases of 0.25s (ripples, shimmer, reflections, 1px pad bob) */
 @keyframes frog-sprite {
-  0%,8% { background-position:0 0; } 8.01%,10% { background-position:calc(100% * 2 / 3) 0; }
-  10.01%,30% { background-position:0 0; } 30.01%,55% { background-position:calc(100% / 3) 0; }
-  55.01%,57.5% { background-position:100% 0; } 57.51%,80% { background-position:calc(100% / 3) 0; } 80.01%,100% { background-position:0 0; }
+  0%,8% { background-position-x:0; } 8.01%,10% { background-position-x:calc(100% * 2 / 3); }
+  10.01%,30% { background-position-x:0; } 30.01%,55% { background-position-x:calc(100% / 3); }
+  55.01%,57.5% { background-position-x:100%; } 57.51%,80% { background-position-x:calc(100% / 3); } 80.01%,100% { background-position-x:0; }
+}
+@keyframes water-sprite {
+  0% { background-position-y:0; } 12.5% { background-position-y:calc(100% / 7); } 25% { background-position-y:calc(100% * 2 / 7); }
+  37.5% { background-position-y:calc(100% * 3 / 7); } 50% { background-position-y:calc(100% * 4 / 7); } 62.5% { background-position-y:calc(100% * 5 / 7); }
+  75% { background-position-y:calc(100% * 6 / 7); } 87.5% { background-position-y:100%; }
 }
 @media(min-width:701px) and (max-width:1099px) { .pond-stage { width:369px; max-width:100%; } }
 @media(max-width:700px) { .pond-stage { width:min(100%,340px); } }

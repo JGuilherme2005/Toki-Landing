@@ -214,9 +214,14 @@ video:focus-visible {
 }
 
 .brand img {
-  width: 28px;
-  height: 28px;
-  border-radius: 6px;
+  width: 32px;
+  height: 32px;
+  border-radius: 0;
+}
+
+footer .brand img {
+  width: 24px;
+  height: 24px;
 }
 
 .nav-links {

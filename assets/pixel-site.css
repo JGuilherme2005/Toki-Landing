@@ -159,14 +159,14 @@ h1,h2,h3,.inner-hero h1,.inner-section h2,.hero h1,.story h2,.faq-section h2,.fe
 .pond-fireflies { position:absolute !important; inset:0; z-index:0 !important; }
 .pond-firefly { width:4px; height:4px; border-radius:0; background:#eedb80; box-shadow:none; animation:pixel-flicker 3s steps(2,end) infinite; }
 @keyframes pixel-flicker { 0%,100% { opacity:.18; } 50% { opacity:.75; } }
-.hero { min-height: 620px; padding-block: 72px 135px; }
+.hero { min-height: 560px; padding-block: 58px 105px; }
 .hero-message { max-width: 600px; }
 .hero-copy { max-width: 520px; font-size: 20px; }
 .pond-stage { width: min(100%,492px); height:auto; aspect-ratio:492/468; border:0; border-radius:0; background: url('hero/frog-arch-v2.webp') center/100% 100% no-repeat; box-shadow:none; }
 .pond-stage { max-width:430px; }
 .pond-stage:hover { box-shadow:none; }
 .story { min-height: 490px; padding-block: 50px 130px; gap: clamp(28px,5vw,80px); }
-.story { min-height:430px; padding-block:38px 115px; }
+.story { min-height:400px; padding-block:32px 100px; gap:clamp(24px,4vw,60px); }
 .story-mobile .mobile-visual { width:min(100%,260px); }
 .story-reverse { grid-template-columns: minmax(0,1.2fr) minmax(280px,.8fr); }
 .story-copy > p { font-size: 18px; }
@@ -174,13 +174,15 @@ h1,h2,h3,.inner-hero h1,.inner-section h2,.hero h1,.story h2,.faq-section h2,.fe
 .visual-crop::before { content:'✦  SYLVIAE  /  ' attr(data-window) '                         □  ×'; display:block; padding:5px 12px; min-height:36px; color:#f4f0d6; background:#18452f; border-bottom:3px solid #b7db73; font:700 17px/1.35 var(--font-pixel); white-space:nowrap; overflow:hidden; }
 .visual-crop:not([data-window])::before { display:none; }
 .visual-crop img { display:block; }
-.story-visual-stack { gap:22px; }
+.story-visual-stack { gap:16px; }
 .story-visual-stack .visual-crop:last-child img { width:100%; height:auto; image-rendering:pixelated; }
-.inner-hero { min-height: 395px; padding-block: 100px 130px; }
-.inner-section { padding-block: 65px 140px; }
-.faq-section { padding-block: 54px 145px; }
+.inner-hero { min-height: 350px; padding-block: 80px 105px; }
+.inner-section { padding-block: 55px 115px; }
+.faq-section { padding-block: 40px 115px; }
 .feedback-section { padding-block: 62px 145px; }
-.feedback-section { padding-block:45px 115px; }
+.feedback-section { padding-block:38px 100px; }
+.feedback-marquee { margin-top:25px; }
+.faq-list { margin-top:22px; }
 .feedback-marquee { overflow:visible; mask-image:none; -webkit-mask-image:none; }
 .feedback-track { animation:none !important; width:100%; transform:none !important; }
 .feedback-group { width:100%; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; padding:0; }
@@ -202,7 +204,8 @@ html[data-page='faq'] .inner-hero h1 { max-width:720px; }
 .hero-side-phone { position:absolute; top:48px; width:185px; height:auto; border:3px solid #a9d65c; box-shadow:5px 5px 0 #122f23; image-rendering:auto; }
 .hero-side-left { left:0; transform:rotate(-3deg); }
 .hero-side-right { right:0; transform:rotate(3deg); }
-.android-hero { grid-template-columns:minmax(0,1fr) minmax(410px,510px); gap:35px; }
+.android-hero { grid-template-columns:minmax(0,1fr) minmax(410px,510px); gap:35px; min-height:620px; }
+.phone-gallery { margin-top:30px; }
 .phone-gallery-group { gap:28px; }
 .phone-gallery img,.phone-frame { border:3px solid #b7db73; box-shadow: inset 1px 1px 0 #eef8a9, 5px 5px 0 #2c4d2a, 9px 9px 0 #03130f; }
 footer.shell { padding-block:40px 46px; }
@@ -217,11 +220,14 @@ footer.shell { padding-block:40px 46px; }
   .nav-inner > .brand { grid-area:brand; white-space:nowrap; font-size:18px; }
   .nav-links { grid-area:links; display:flex; justify-content:center; gap:12px; }
   .nav-links a { font-size:17px; }
-  .nav-cta { grid-area:cta; width:auto; min-height:38px; padding:4px 8px; font-size:14px; white-space:nowrap; }
+  .nav-cta { grid-area:cta; width:auto; min-height:44px; padding:4px 8px; font-size:0; white-space:nowrap; gap:3px; }
+  .nav-cta::before { content:'Download'; font:700 16px/1 var(--font-pixel); }
+  .nav-cta span { font-size:16px; }
   .hero,.inner-hero { background-size:80px 84px; }
-  .hero::before { left:auto; right:18%; top:70px; width:42px; height:50px; }
+  .hero::before { display:none; }
+  .pond-stage::before { content:''; display:block; position:absolute; top:7%; right:21%; width:32px; height:38px; background:url('pixel-moon.webp') center/contain no-repeat; image-rendering:pixelated; z-index:2; }
   :is(.hero,.inner-hero,.story,.inner-section,.feedback-section,.faq-section)::after { height:90px; background-size:auto 90px; }
-  .hero { padding-block:52px 120px; gap:22px; }
+  .hero { padding-block:38px 92px; gap:16px; }
   .hero h1 { font-size:clamp(49px,13vw,68px); }
   .hero-copy { font-size:17px; }
   .hero .cta-primary { font-size:18px; }
@@ -229,19 +235,19 @@ footer.shell { padding-block:40px 46px; }
   .hero .store-row { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
   .hero .store-pill { min-width:0; padding-inline:5px; font-size:13px; white-space:nowrap; }
   .pond-stage { width:min(100%,340px); height:auto; border-radius:0; }
-  .story,.story-reverse,.story-mobile { padding-block:60px 115px; }
+  .story,.story-reverse,.story-mobile { padding-block:45px 93px; }
   .story h2 { font-size:clamp(36px,10vw,50px); }
   .story-num { font-size:16px; }
-  .inner-hero { padding-block:95px 112px; }
+  .inner-hero { padding-block:70px 92px; }
   .inner-hero h1 { font-size:clamp(46px,12vw,62px); }
-  .inner-section,.feedback-section,.faq-section { padding-block:55px 112px; }
+  .inner-section,.feedback-section,.faq-section { padding-block:42px 95px; }
   .visual-crop::before { font-size:14px; min-height:28px; padding:4px 8px; }
   .feedback-group { grid-template-columns:1fr; }
   .feedback-card { min-height:0; }
   .faq-list summary { font-size:20px; }
   .faq-art { position:relative !important; right:auto; bottom:auto; display:block; width:160px; margin:20px auto -15px; }
   html[data-page='faq'] .inner-hero { padding-right:0; }
-  .android-hero { display:flex; flex-direction:column; align-items:stretch; gap:14px; }
+  .android-hero { display:flex; flex-direction:column; align-items:stretch; gap:14px; min-height:0; }
   .hero-phone-stack { min-height:370px; }
   .hero-phone-stack .android-hero-phone { width:170px; align-self:center; }
   .hero-side-phone { width:125px; top:42px; }
@@ -251,7 +257,8 @@ footer.shell { padding-block:40px 46px; }
 }
 @media(max-width:420px) {
   .nav-inner > .brand { font-size:17px; }
-  .nav-cta { font-size:12px; }
+  .nav-cta::before { font-size:14px; }
+  .nav-cta span { font-size:14px; }
   .brand img { width:24px; height:24px; }
   .hero-side-phone { width:105px; top:45px; }
   .hero-phone-stack .android-hero-phone { width:155px; }

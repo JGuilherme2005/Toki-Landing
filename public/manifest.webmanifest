@@ -1,0 +1,14 @@
+{
+  "name": "Sylviae app",
+  "short_name": "Sylviae",
+  "description": "Sylviae is a calm focus app with a Pomodoro timer, tasks, distraction blocker and focus audio.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#111513",
+  "theme_color": "#111513",
+  "icons": [
+    { "src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

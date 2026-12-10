@@ -92,15 +92,12 @@
 .faq-section .story-link { margin-top: 27px; }
 .faq-list details::details-content { height: 0; opacity: 0; overflow: hidden; transition: height 300ms ease, opacity 300ms ease; transition-behavior: allow-discrete; }
 .faq-list details[open]::details-content { height: auto; opacity: 1; }
-.js-motion .story.motion-ready .story-copy, .js-motion .story.motion-ready .story-visual, .js-motion .feedback-section.motion-ready .feedback-head-copy, .js-motion .feedback-section.motion-ready .feedback-vignette, .js-motion .inner-section.motion-ready, .js-motion .inner-hero.motion-ready { opacity: 0; }
+.js-motion .story.motion-ready .story-copy, .js-motion .story.motion-ready .story-visual, .js-motion .feedback-section.motion-ready .feedback-head-copy, .js-motion .inner-section.motion-ready, .js-motion .inner-hero.motion-ready { opacity: 0; }
 .js-motion .story.motion-ready .story-copy, .js-motion .story.motion-ready .story-visual, .js-motion .feedback-section.motion-ready .feedback-head-copy, .js-motion .inner-section.motion-ready, .js-motion .inner-hero.motion-ready { transform: translateY(22px); }
-.js-motion .feedback-section.motion-ready .feedback-vignette { translate: 0 22px; }
 .js-motion .feedback-section.motion-ready .feedback-card { opacity: 0; transform: perspective(1000px) translateY(24px) scale(0.985); }
 .js-motion .story.motion-ready.is-visible .story-copy, .js-motion .story.motion-ready.is-visible .story-visual, .js-motion .feedback-section.motion-ready.is-visible .feedback-head-copy, .js-motion .inner-section.motion-ready.is-visible, .js-motion .inner-hero.motion-ready.is-visible { opacity: 1; transform: none; }
-.js-motion .feedback-section.motion-ready.is-visible .feedback-vignette { opacity: 1; translate: 0 0; }
 .js-motion .feedback-section.motion-ready.is-visible .feedback-card { opacity: 1; transform: perspective(1000px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) translateY(var(--lift-y, 0px)) scale(var(--card-scale, 1)); }
 .story.motion-ready .story-copy, .story.motion-ready .story-visual, .feedback-section.motion-ready .feedback-head-copy, .inner-section.motion-ready, .inner-hero.motion-ready { transition: opacity 550ms cubic-bezier(.2,.8,.2,1), transform 550ms cubic-bezier(.2,.8,.2,1); }
-.feedback-section.motion-ready .feedback-vignette { transition: opacity 550ms cubic-bezier(.2,.8,.2,1), translate 550ms cubic-bezier(.2,.8,.2,1); transition-delay: 110ms; }
 .story.motion-ready .story-visual { transition-delay: 90ms; }
 .feedback-section.motion-ready:not(.is-settled) .feedback-card { transition: opacity 550ms cubic-bezier(.2,.8,.2,1), transform 550ms cubic-bezier(.2,.8,.2,1), border-color 260ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 260ms cubic-bezier(0.16, 1, 0.3, 1); }
 .feedback-section.motion-ready:not(.is-settled) .feedback-card:nth-child(1) { transition-delay: 0ms; }
@@ -147,7 +144,6 @@
   .feedback-card,
   .feedback-card:hover,
   .feedback-card.is-spotlight,
-  .feedback-vignette,
   .nav-cta:hover, .cta-primary:hover, .text-link:hover,
   .nav-cta:active, .cta-primary:active, .text-link:active,
   .visual-crop:hover img { transform: none; translate: none; will-change: auto; }
@@ -155,7 +151,7 @@
   .phone-gallery figure::after,
   .feedback-card::after,
   .feedback-dot::after { animation: none; transition: none; }
-  .js-motion .story.motion-ready .story-copy, .js-motion .story.motion-ready .story-visual, .js-motion .feedback-section.motion-ready .feedback-head-copy, .js-motion .feedback-section.motion-ready .feedback-vignette, .js-motion .feedback-section.motion-ready .feedback-card, .js-motion .feedback-section.motion-ready.is-visible .feedback-head-copy, .js-motion .feedback-section.motion-ready.is-visible .feedback-vignette, .js-motion .feedback-section.motion-ready.is-visible .feedback-card, .js-motion .inner-section.motion-ready, .js-motion .inner-hero.motion-ready { opacity: 1; transform: none; translate: none; transition-delay: 0ms; }
+  .js-motion .story.motion-ready .story-copy, .js-motion .story.motion-ready .story-visual, .js-motion .feedback-section.motion-ready .feedback-head-copy, .js-motion .feedback-section.motion-ready .feedback-card, .js-motion .feedback-section.motion-ready.is-visible .feedback-head-copy, .js-motion .feedback-section.motion-ready.is-visible .feedback-vignette, .js-motion .feedback-section.motion-ready.is-visible .feedback-card, .js-motion .inner-section.motion-ready, .js-motion .inner-hero.motion-ready { opacity: 1; transform: none; translate: none; transition-delay: 0ms; }
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
 @media (prefers-reduced-motion: reduce) and (max-width: 700px) {

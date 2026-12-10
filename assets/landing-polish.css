@@ -104,13 +104,6 @@ a.store-pill:hover { border-color: rgba(143, 194, 122, 0.45); color: var(--ink);
 .feedback-head-copy { max-width: 600px; }
 .feedback-section h2 { font-size: clamp(34px,3.2vw,48px); line-height: 1.08; font-weight: 700; }
 .feedback-lead { margin-top: 16px; max-width: 52ch; color: var(--ink-dim); font-size: 17px; line-height: 1.55; }
-.feedback-vignette { margin: 0 6px 0 0; width: clamp(230px, 24vw, 310px); perspective: 1200px; animation: pond-vignette-float 6s ease-in-out infinite alternate; }
-.feedback-frog { border-radius: 18px; border-color: rgba(240,199,94,0.22); transform: perspective(1000px) rotateX(var(--tilt-x, 2deg)) rotateY(var(--tilt-y, -4deg)) translateY(var(--lift-y, 0px)); }
-.feedback-vignette figcaption { margin-top: 10px; text-align: right; font-family: var(--font-mono); font-size: 11px; letter-spacing: .07em; color: var(--muted); }
-@keyframes pond-vignette-float {
-  0%, 100% { transform: translate3d(0, 0, 0); }
-  50% { transform: translate3d(0, -6px, 0); }
-}
 .feedback-marquee { margin-top: 40px; overflow: hidden; padding-block: 10px 22px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
 .feedback-track { --feedback-gap: 22px; display: flex; width: max-content; will-change: transform; animation: feedback-stream 34s linear infinite; }
 .feedback-marquee:hover .feedback-track,
@@ -177,8 +170,6 @@ footer > p { max-width: 600px; color: var(--ink-dim); font-size: 15px; }
   .pond-firefly-1 { top: 6%; left: auto; right: 10%; }
   .pond-firefly-5 { top: 22%; left: 10%; }
   .feedback-head { grid-template-columns: 1fr; gap: 24px; align-items: start; }
-  .feedback-vignette { margin: 0; width: min(100%, 300px); }
-  .feedback-vignette figcaption { text-align: left; }
   .feedback-section h2 { font-size: 32px; }
   .feedback-lead { font-size: 16px; }
   .store-row { justify-content: center; }
@@ -197,7 +188,6 @@ footer > p { max-width: 600px; color: var(--ink-dim); font-size: 15px; }
   .pond-fireflies,
   .hero-pond-water { display: none; }
   .pond-firefly,
-  .feedback-vignette { animation: none; transform: none; translate: none; will-change: auto; }
   .feedback-marquee { overflow: visible; -webkit-mask-image: none; mask-image: none; }
   .feedback-track { display: block; width: auto; animation: none; transform: none; will-change: auto; }
   .feedback-group { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; padding-right: 0; }
@@ -207,8 +197,6 @@ footer > p { max-width: 600px; color: var(--ink-dim); font-size: 15px; }
   .pond-stage:hover,
   .visual-crop,
   .visual-crop:hover,
-  .feedback-frog,
-  .feedback-frog:hover,
   .feedback-card,
   .feedback-card:hover,
   .feedback-card.is-spotlight,

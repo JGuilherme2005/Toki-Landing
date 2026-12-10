@@ -109,7 +109,7 @@ if (!reduced.matches && 'IntersectionObserver' in window) {
 
   const feedbackSection = document.querySelector('#feedback');
   const feedbackCards = feedbackSection
-    ? [...feedbackSection.querySelectorAll('.feedback-group:not([aria-hidden="true"]) .feedback-card')]
+    ? [...feedbackSection.querySelectorAll('.feedback-card')]
     : [];
   let feedbackVisible = false;
   let spotlightIndex = 0;
@@ -118,11 +118,14 @@ if (!reduced.matches && 'IntersectionObserver' in window) {
   let focusedCard = null;
   let clickedPaused = false;
 
+  const spotlightCount = feedbackSection
+    ? feedbackSection.querySelectorAll('.feedback-group:not([aria-hidden="true"]) .feedback-card').length
+    : 0;
   const applySpotlight = (index) => {
-    if (!feedbackCards.length) return;
-    spotlightIndex = ((index % feedbackCards.length) + feedbackCards.length) % feedbackCards.length;
+    if (!feedbackCards.length || !spotlightCount) return;
+    spotlightIndex = ((index % spotlightCount) + spotlightCount) % spotlightCount;
     feedbackCards.forEach((card, i) => {
-      card.classList.toggle('is-spotlight', i === spotlightIndex);
+      card.classList.toggle('is-spotlight', i % spotlightCount === spotlightIndex);
     });
   };
 
@@ -287,27 +290,24 @@ if (!reduced.matches) {
   });
 }
 
-// Phone: testimonial row auto-advances in steps; pauses on touch/focus/hover and when hidden.
+// Phone: testimonial marquee scrolls in 2px steps; touch/drag/focus pauses it; hidden tab pauses it.
 (() => {
-  const row = document.querySelector('#feedback .feedback-group:not([aria-hidden="true"])');
+  const box = document.querySelector('#feedback .feedback-marquee');
+  const group = box?.querySelector('.feedback-group');
   const mobile = window.matchMedia('(max-width: 700px)');
-  if (!row) return;
-  let timer = 0; let hold = false; let resume = 0; let index = 0;
-  const cards = () => [...row.querySelectorAll('.feedback-card')];
-  const tick = () => {
+  if (!box || !group) return;
+  let timer = 0; let hold = false; let resume = 0;
+  const step = () => {
     if (hold || document.hidden || !mobile.matches || reduced.matches) return;
-    const list = cards(); if (list.length < 2) return;
-    index = (index + 1) % list.length;
-    row.scrollTo({ left: list[index].offsetLeft - row.offsetLeft - (row.clientWidth - list[index].clientWidth) / 2, behavior: 'auto' });
+    const loop = group.offsetWidth;
+    box.scrollLeft += 2;
+    if (box.scrollLeft >= loop) box.scrollLeft -= loop;
   };
   const pause = () => { hold = true; clearTimeout(resume); };
-  const later = () => { clearTimeout(resume); resume = setTimeout(() => { hold = false; }, 6000); };
-  ['touchstart', 'pointerdown', 'focusin', 'mouseenter'].forEach((e) => row.addEventListener(e, pause, { passive: true }));
-  ['touchend', 'pointerup', 'focusout', 'mouseleave'].forEach((e) => row.addEventListener(e, later, { passive: true }));
-  const sync = () => {
-    row.toggleAttribute('tabindex', mobile.matches);
-    if (mobile.matches) { row.setAttribute('tabindex', '0'); row.setAttribute('role', 'region'); row.setAttribute('aria-label', 'Testimonials'); }
-    clearInterval(timer); timer = mobile.matches && !reduced.matches ? setInterval(tick, 4200) : 0;
-  };
+  const later = () => { clearTimeout(resume); resume = setTimeout(() => { hold = false; }, 3500); };
+  ['touchstart', 'pointerdown', 'focusin', 'mouseenter'].forEach((e) => box.addEventListener(e, pause, { passive: true }));
+  ['touchend', 'touchcancel', 'pointerup', 'focusout', 'mouseleave'].forEach((e) => box.addEventListener(e, later, { passive: true }));
+  box.addEventListener('scroll', () => { if (hold && box.scrollLeft >= group.offsetWidth) box.scrollLeft -= group.offsetWidth; }, { passive: true });
+  const sync = () => { clearInterval(timer); timer = mobile.matches && !reduced.matches ? setInterval(step, 90) : 0; };
   mobile.addEventListener('change', sync); sync();
 })();

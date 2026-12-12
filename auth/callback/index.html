@@ -3,417 +3,270 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#111513">
+  <meta name="theme-color" content="#061510">
   <meta name="robots" content="noindex, nofollow, noarchive">
   <meta name="referrer" content="no-referrer">
   <meta name="description" content="Sylviae sign-in link handoff. This page is not indexed.">
   <title>Sylviae sign-in link</title>
   <link rel="icon" href="../../assets/icon.ico" sizes="any">
-  <link rel="preload" href="../../assets/fonts/Syne-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/PixelifySans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/hero/auth-pond-wide.webp" as="image" type="image/webp" media="(min-width: 861px)">
+  <link rel="preload" href="../../assets/hero/auth-pond-portrait.webp" as="image" type="image/webp" media="(max-width: 860px)">
   <link rel="stylesheet" href="../../assets/auth-callback-font.css">
   <style>
     :root {
       color-scheme: dark;
       font-family: 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
-      background: #111513;
-      color: #efe9dc;
+      background: #061510;
+      color: #f4f0d6;
       font-synthesis: none;
-      text-rendering: optimizeLegibility;
       -webkit-font-smoothing: antialiased;
-      --bg: #111513;
-      --surface: #171c19;
-      --accent: #8fc27a;
-      --gold: #f0c75e;
-      --muted: #a3a79b;
-      --muted2: #6d7269;
-      --border: rgba(239, 233, 220, .11);
+      --bg: #061510;
+      --surface: #0b2219;
+      --accent: #9ad77d;
+      --gold: #f0d983;
+      --ink: #f4f0d6;
+      --muted: #cfd8bd;
+      --muted2: #a9bba0;
+      --line: #b7db73;
+      --font-pixel: 'Pixelify Sans', 'JetBrains Mono', ui-monospace, monospace;
     }
 
     * { box-sizing: border-box; }
-    ::selection { background: rgba(240, 199, 94, .24); color: #efe9dc; }
+    ::selection { background: var(--accent); color: #061510; }
 
+    html { overflow-x: clip; }
     body {
+      position: relative;
       min-height: 100svh;
       margin: 0;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: clamp(20px, 4vw, 40px);
-      background:
-        radial-gradient(ellipse at 32% 18%, rgba(143, 194, 122, .11), transparent 52%),
-        radial-gradient(ellipse at 72% 82%, rgba(240, 199, 94, .05), transparent 48%),
-        var(--bg);
+      padding: clamp(20px, 4vw, 48px) clamp(16px, 4vw, 48px) 150px;
+      overflow-x: clip;
+      background: #06231c;
     }
+
+    /* Full-window pond: the desktop welcome art, with stepped CSS life on top.
+       .scene is sized like background-size:cover so % overlays stay on the art. */
+    .scene {
+      position: fixed;
+      z-index: 0;
+      left: 50%; top: 50%;
+      --ar: 1.7766;
+      width: max(100vw, calc(100svh * var(--ar)));
+      height: max(100svh, calc(100vw / var(--ar)));
+      transform: translate(-50%, -50%);
+      background: #06231c url('../../assets/hero/auth-pond-wide.webp') center / 100% 100% no-repeat;
+      image-rendering: pixelated;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .scene > * { position: absolute; }
+
+    /* Frog idle blink: skin-coloured lids over the baked-in eyes, stepped. */
+    .lid { background: #93ab38; height: 6.4%; width: 3.7%; border-radius: 50%; border-bottom: 3px solid #1d3a16; opacity: 0; animation: blink 4.8s steps(1, end) infinite; }
+    .lid-l { left: 25.6%; top: 30.5%; }
+    .lid-r { left: 29%; top: 30%; }
+    @keyframes blink { 0%, 90%, 94%, 100% { opacity: 0; } 90.01%, 93.99% { opacity: 1; } }
+
+    /* Lantern on the pad (right of the frog) with stepped glow + shimmer reflection. */
+    .lantern { left: 38.4%; top: 55.2%; width: 8px; height: 10px; background: #f3dc7c; border: 3px solid #5a3d1c; border-top-width: 5px; }
+    .lantern::before { content: ''; position: absolute; left: -34px; top: -34px; width: 76px; height: 76px; background: radial-gradient(circle, rgba(243,220,124,.6), rgba(243,220,124,.16) 50%, transparent 72%); animation: glow-pulse 1.6s steps(3, end) infinite alternate; }
+    @keyframes glow-pulse { from { opacity: .5; } to { opacity: 1; } }
+    .shimmer { left: 27%; top: 69%; width: 8%; height: 11%; background: repeating-linear-gradient(transparent 0 6px, rgba(243,220,124,.5) 6px 8px); -webkit-mask-image: linear-gradient(transparent, #000 25%, transparent); mask-image: linear-gradient(transparent, #000 25%, transparent); animation: shimmer 1.2s steps(3, end) infinite alternate; }
+    @keyframes shimmer { from { transform: translateX(-3px); opacity: .35; } to { transform: translateX(3px); opacity: .9; } }
+
+    /* Pixel ripples: stepped scale rings around the frog pad and flowers. */
+    .ripple { border: 2px solid rgba(120, 220, 200, .55); border-radius: 50%; opacity: 0; animation: ripple 3.2s steps(4, end) infinite; }
+    .ripple-a { left: 18%; top: 61%; width: 26%; height: 7%; }
+    .ripple-b { left: 50%; top: 63%; width: 7%; height: 3.6%; animation-delay: -1s; }
+    .ripple-c { left: 62%; top: 62%; width: 7%; height: 3.6%; animation-delay: -2s; }
+    .ripple-d { left: 82%; top: 76%; width: 12%; height: 4.4%; animation-delay: -.5s; }
+    @keyframes ripple { 0% { transform: scale(.82); opacity: 0; } 25% { opacity: .8; } 100% { transform: scale(1.12); opacity: 0; } }
+
+    /* Reed/cattail sway at both bottom corners. */
+    .sway { width: 12%; height: 38%; bottom: 0; transform-origin: 50% 100%; animation: reed-sway 2.6s steps(2, end) infinite alternate; }
+    .sway-l { left: 0; }
+    .sway-r { right: 0; }
+    @keyframes reed-sway { to { transform: skewX(1.2deg); } }
+
+    /* Twinkling sparkles over the sky. */
+    .twinkle { left: 0; top: 0; width: 100%; height: 40%; background: url('../../assets/pixel-stars.svg') 0 0 / 256px 256px; opacity: .5; animation: star-twinkle 2s steps(2, end) infinite alternate; }
+    .twinkle-b { background-size: 192px 192px; background-position: 70px 40px; opacity: .15; animation: star-twinkle-b 2.6s steps(2, end) infinite alternate; }
+    @keyframes star-twinkle { to { opacity: .08; } }
+    @keyframes star-twinkle-b { to { opacity: .55; } }
+
+    /* Fireflies over the whole window (viewport-based, not the scene). */
+    .pond-fireflies { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+    .pond-firefly { position: absolute; width: 6px; height: 6px; background: #f6e9a0; box-shadow: 0 0 0 3px rgba(246,233,160,.22); opacity: .2; }
+    .pond-firefly:nth-child(1) { top: 20%; left: 12%; animation: ff-a 9s steps(9, end) infinite alternate, ff-pulse 2.2s steps(3, end) infinite alternate; }
+    .pond-firefly:nth-child(2) { top: 14%; left: 64%; animation: ff-b 11s steps(11, end) -3s infinite alternate, ff-pulse 3s steps(3, end) -1s infinite alternate; }
+    .pond-firefly:nth-child(3) { top: 56%; left: 8%; animation: ff-c 10s steps(10, end) -5s infinite alternate, ff-pulse 2.6s steps(3, end) -2s infinite alternate; }
+    .pond-firefly:nth-child(4) { top: 38%; left: 90%; animation: ff-a 12s steps(12, end) -2s infinite alternate, ff-pulse 3.4s steps(3, end) infinite alternate; }
+    .pond-firefly:nth-child(5) { top: 8%; left: 40%; animation: ff-b 8s steps(8, end) -6s infinite alternate, ff-pulse 2s steps(3, end) -1s infinite alternate; }
+    .pond-firefly:nth-child(6) { top: 72%; left: 34%; animation: ff-c 13s steps(13, end) -4s infinite alternate, ff-pulse 2.8s steps(3, end) -2s infinite alternate; }
+    .pond-firefly:nth-child(7) { top: 80%; left: 78%; animation: ff-a 10s steps(10, end) -7s infinite alternate, ff-pulse 2.4s steps(3, end) -1.5s infinite alternate; }
+    .pond-firefly:nth-child(8) { top: 46%; left: 48%; animation: ff-b 9s steps(9, end) -1s infinite alternate, ff-pulse 3.2s steps(3, end) -.5s infinite alternate; }
+    @keyframes ff-a { to { translate: 40px -30px; } }
+    @keyframes ff-b { to { translate: -44px 26px; } }
+    @keyframes ff-c { to { translate: 30px 34px; } }
+    @keyframes ff-pulse { 0% { opacity: .15; } 100% { opacity: .95; } }
 
     .handoff-shell {
-      width: min(100%, 980px);
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
-      align-items: center;
-      gap: clamp(32px, 5vw, 68px);
-    }
-
-    /* Left column: arched Moonlit Pond portal matching the native desktop app */
-    .pond-stage {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 20px;
-    }
-
-    .pond-arch {
       position: relative;
-      width: min(100%, 384px);
-      aspect-ratio: 392 / 512;
-      border-radius: 200px 200px 22px 22px;
-      overflow: hidden;
-      background: #0c0f0d;
-      border: 1px solid rgba(240, 199, 94, .24);
-      box-shadow:
-        0 28px 80px rgba(0, 0, 0, .48),
-        0 0 0 1px rgba(143, 194, 122, .08) inset;
-    }
-
-    .pond-arch img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transform-origin: 50% 62%;
-      will-change: transform;
-      animation: pond-bob 5.8s ease-in-out infinite;
-    }
-
-    @keyframes pond-bob {
-      0%, 100% { transform: scale(1.036) translate3d(0, -1.6px, 0) rotate(-.28deg); }
-      50%      { transform: scale(1.042) translate3d(0, 2.2px, 0) rotate(.32deg); }
-    }
-
-    /* Animated pond water ripples synced to the frog's gentle lily-pad bob */
-    .pond-water {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      overflow: hidden;
-    }
-
-    .pond-ripple {
-      position: absolute;
-      left: 50%;
-      top: 61.8%;
-      width: 66%;
-      height: 11%;
-      border-radius: 50%;
-      border: 1.25px solid rgba(159, 201, 155, .28);
-      transform: translate(-50%, -50%) scale3d(.72, .68, 1);
-      opacity: 0;
-      will-change: transform, opacity;
-      animation: water-ripple 5.8s cubic-bezier(.22, .61, .36, 1) infinite;
-    }
-
-    .pond-ripple:nth-child(2) { animation-delay: -1.93s; }
-    .pond-ripple:nth-child(3) { animation-delay: -3.86s; }
-
-    @keyframes water-ripple {
-      0%   { transform: translate(-50%, -50%) scale3d(.70, .64, 1); opacity: 0; }
-      18%  { opacity: .42; }
-      75%  { opacity: .14; }
-      100% { transform: translate(-50%, -42%) scale3d(1.34, 1.46, 1); opacity: 0; }
-    }
-
-    .pond-wave {
-      position: absolute;
-      left: 50%;
-      height: 1.5px;
-      border-radius: 999px;
-      background: linear-gradient(90deg, transparent, rgba(159, 201, 155, .22) 35%, rgba(240, 199, 94, .16) 55%, transparent);
-      will-change: transform, opacity;
-      animation: water-wave 7.2s ease-in-out infinite;
-    }
-
-    .pond-wave:nth-child(4) { top: 73%; width: 42%; animation-duration: 6.8s; animation-delay: -.6s; }
-    .pond-wave:nth-child(5) { top: 81%; width: 32%; animation-duration: 8.1s; animation-delay: -2.9s; }
-    .pond-wave:nth-child(6) { top: 88%; width: 24%; animation-duration: 7.4s; animation-delay: -5.2s; }
-
-    @keyframes water-wave {
-      0%, 100% { transform: translate3d(calc(-50% - 9px), 0, 0) scaleX(.92); opacity: .28; }
-      50%      { transform: translate3d(calc(-50% + 9px), 1.5px, 0) scaleX(1.06); opacity: .68; }
-    }
-
-    .pond-fireflies {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      overflow: hidden;
-    }
-
-    .pond-firefly {
-      position: absolute;
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(240, 199, 94, .95) 0%, rgba(240, 199, 94, .35) 45%, transparent 72%);
-      box-shadow: 0 0 14px 4px rgba(240, 199, 94, .22);
-      will-change: transform, opacity;
-      animation: firefly-drift 9s ease-in-out infinite;
-    }
-
-    .pond-firefly:nth-child(1) { top: 22%; left: 20%; animation-duration: 8.6s; animation-delay: -.8s; }
-    .pond-firefly:nth-child(2) { top: 18%; left: 74%; animation-duration: 10.2s; animation-delay: -3.2s; width: 5px; height: 5px; }
-    .pond-firefly:nth-child(3) { top: 44%; left: 15%; animation-duration: 9.4s; animation-delay: -5.1s; }
-    .pond-firefly:nth-child(4) { top: 38%; left: 82%; animation-duration: 11s; animation-delay: -2.0s; width: 5px; height: 5px; }
-    .pond-firefly:nth-child(5) { top: 14%; left: 48%; animation-duration: 7.8s; animation-delay: -4.4s; width: 4px; height: 4px; }
-    .pond-firefly:nth-child(6) { top: 61%; left: 75%; animation-duration: 9.8s; animation-delay: -6.3s; }
-
-    @keyframes firefly-drift {
-      0%, 100% { transform: translate3d(0, 0, 0) scale(.85); opacity: .35; }
-      35%      { transform: translate3d(9px, -11px, 0) scale(1.15); opacity: .95; }
-      70%      { transform: translate3d(-7px, -4px, 0) scale(.95); opacity: .55; }
-    }
-
-    .pond-caption {
-      display: flex;
-      flex-direction: column;
+      z-index: 1;
+      width: min(100%, 1080px);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 450px);
       align-items: center;
-      gap: 6px;
-      text-align: center;
+      gap: clamp(28px, 5vw, 72px);
     }
+    .pond-stage { display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; min-height: 520px; padding-left: clamp(0px, 3vw, 40px); }
+    .pond-caption { text-align: left; }
+    .pond-caption-line { margin: 0; display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-pixel); font-size: 17px; color: var(--ink); text-shadow: 2px 2px 0 #03130f; }
+    .pond-dot { width: 8px; height: 8px; background: var(--gold); box-shadow: 0 0 0 3px rgba(240, 217, 131, .25); animation: ff-pulse 1.8s steps(3, end) infinite alternate; }
 
-    .pond-caption-line {
-      margin: 0;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 13px;
-      color: #efe9dc;
-    }
-
-    .pond-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--gold);
-      box-shadow: 0 0 8px rgba(240, 199, 94, .65);
-    }
-
-    .pond-caption-meta {
-      margin: 0;
-      font-size: 12px;
-      color: var(--muted2);
-      letter-spacing: .01em;
-    }
-
-    /* Right column: confirmation card with interactive eye-tracking frog */
+    /* Card column */
     .card-col {
       width: 100%;
       min-width: 0;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 16px;
+      gap: 18px;
     }
 
     main {
       width: 100%;
-      max-width: 440px;
-      padding: clamp(24px, 6vw, 42px);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      background: var(--surface);
-      box-shadow: 0 24px 72px rgba(0, 0, 0, .45);
+      max-width: 450px;
+      padding: clamp(24px, 6vw, 40px);
+      border: 4px solid var(--line);
+      border-radius: 0;
+      background: rgba(6, 24, 18, .78);
+      -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px);
+      box-shadow: inset 2px 2px 0 #e3f2a0, 4px 4px 0 #294525, 8px 8px 0 #03130f;
       text-align: center;
     }
 
-    .mark {
-      display: grid;
-      width: 74px;
-      height: 74px;
-      place-items: center;
-      margin: 0 auto 14px;
-    }
-
-    .mark svg {
-      width: 100%;
-      height: 100%;
-      overflow: visible;
-      transform-origin: 50% 78%;
-      will-change: transform;
-      animation: frog-idle-sway 6.4s ease-in-out infinite;
-    }
-
-    .mark[data-celebrate="true"] {
-      animation: frog-celebrate 680ms cubic-bezier(.22, 1.35, .36, 1) both;
-    }
-
-    @keyframes frog-celebrate {
-      0%   { transform: translate3d(0, 6px, 0) scale(.92); }
-      55%  { transform: translate3d(0, -4px, 0) scale(1.05); }
-      100% { transform: translate3d(0, 0, 0) scale(1); }
-    }
-
-    @keyframes frog-idle-sway {
-      0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg) scaleY(1); }
-      28%      { transform: translate3d(0, -1.6px, 0) rotate(1.7deg) scaleY(1.016); }
-      56%      { transform: translate3d(0, .6px, 0) rotate(-.5deg) scaleY(.992); }
-      82%      { transform: translate3d(0, -1.2px, 0) rotate(-1.6deg) scaleY(1.012); }
-    }
-
-    .frog-pupil {
-      transition: transform 75ms ease-out;
-      will-change: transform;
-    }
-
-    .frog-blink {
-      opacity: 0;
-      transition: opacity 55ms ease-out;
-    }
-
-    .frog-blink.is-blinking {
-      opacity: 1;
-    }
+    .mark { display: grid; width: 74px; height: 74px; place-items: center; margin: 0 auto 14px; }
+    .mark svg { width: 100%; height: 100%; overflow: visible; transform-origin: 50% 78%; animation: frog-idle-bob 1.6s steps(2, end) infinite alternate; }
+    .mark[data-celebrate="true"] { animation: frog-celebrate 480ms steps(4, end) both; }
+    @keyframes frog-celebrate { 0% { transform: translateY(6px); } 55% { transform: translateY(-4px); } 100% { transform: translateY(0); } }
+    @keyframes frog-idle-bob { to { transform: translateY(-2px); } }
+    .frog-pupil { transition: transform 75ms steps(2, end); }
+    .frog-blink { opacity: 0; transition: opacity 55ms steps(1, end); }
+    .frog-blink.is-blinking { opacity: 1; }
 
     .status-pill {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 8px;
       margin: 0 0 14px;
-      padding: 5px 12px;
+      padding: 5px 14px;
+      border: 3px solid #7fb866;
       border-radius: 999px;
-      border: 1px solid rgba(143, 194, 122, .28);
-      background: rgba(143, 194, 122, .08);
+      background: rgba(154, 215, 125, .1);
       color: var(--accent);
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: .14em;
+      font-family: var(--font-pixel);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: .12em;
       text-transform: uppercase;
     }
-
-    .status-pill::before {
-      content: "";
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: currentColor;
-    }
-
-    .status-pill[data-tone="warn"] {
-      border-color: rgba(240, 199, 94, .32);
-      background: rgba(240, 199, 94, .09);
-      color: var(--gold);
-    }
+    .status-pill::before { content: ""; width: 7px; height: 7px; background: currentColor; }
+    .status-pill[data-tone="warn"] { border-color: var(--gold); background: rgba(240, 217, 131, .12); color: var(--gold); }
 
     h1 {
       margin: 0;
-      font-family: 'Syne', 'Syne Fallback', system-ui, sans-serif;
-      font-size: clamp(28px, 6vw, 35px);
+      font-family: var(--font-pixel);
+      font-size: clamp(30px, 7vw, 40px);
       font-weight: 700;
-      letter-spacing: -.035em;
-      line-height: 1.12;
+      letter-spacing: -.02em;
+      line-height: 1.1;
+      text-shadow: 3px 3px 0 #254c2f;
+      text-wrap: balance;
       /* Reserve two lines: the JS-set result copy must not shift the card. */
-      min-height: 2.24em;
+      min-height: 2.2em;
     }
 
     .message { min-height: 4.8em; }
-    .message, .hint {
-      color: var(--muted);
-      font-size: 15px;
-      line-height: 1.6;
-    }
-
+    .message, .hint { color: var(--muted); font-size: 15px; line-height: 1.6; }
     .message { margin: 14px 0 0; }
 
     .open-app {
       display: inline-flex;
-      min-height: 50px;
+      min-height: 52px;
       width: 100%;
       align-items: center;
       justify-content: center;
       margin-top: 24px;
       padding: 13px 20px;
-      border-radius: 12px;
+      border: 3px solid #d1ec9b;
+      border-radius: 0;
       background: var(--accent);
-      color: #0c0f0d;
-      font-size: 15px;
+      color: #061510;
+      font-family: var(--font-pixel);
+      font-size: 19px;
       font-weight: 700;
       text-decoration: none;
-      transition: background-color 160ms ease, transform 160ms ease;
+      box-shadow: inset 2px 2px 0 #e3f2a0, 4px 4px 0 #294525, 7px 7px 0 #03130f;
+      transition: transform 160ms steps(2, end), box-shadow 160ms steps(2, end);
     }
-
-    .open-app:hover { background: #a3d28f; transform: translateY(-1px); }
-    .open-app:focus-visible { outline: 3px solid #efe9dc; outline-offset: 4px; }
+    .open-app:hover { background: #b3e594; transform: translate(-2px, -2px); box-shadow: inset 2px 2px 0 #e3f2a0, 6px 6px 0 #294525, 9px 9px 0 #03130f; }
+    .open-app:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 #294525; }
+    .open-app:focus-visible, .home:focus-visible { outline: 3px solid var(--gold); outline-offset: 5px; }
     .open-app[hidden] { display: none; }
 
-    .hint { margin: 16px 0 0; font-size: 13.5px; min-height: 4.4em; }
+    .hint { margin: 16px 0 0; font-size: 14px; min-height: 4.4em; }
     .home {
-      display: inline-block;
-      margin-top: 18px;
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      margin-top: 10px;
       color: var(--accent);
-      font-size: 13.5px;
-      text-underline-offset: 4px;
+      font-family: var(--font-pixel);
+      font-size: 18px;
+      text-underline-offset: 6px;
     }
-
-    .card-footnote {
-      margin: 0;
-      font-size: 12px;
-      color: var(--muted2);
-      text-align: center;
-    }
+    .card-footnote { margin: 0; text-shadow: 2px 2px 0 #03130f; font-size: 13px; color: var(--muted2); text-align: center; }
 
     @media (max-width: 860px) {
-      .handoff-shell {
-        grid-template-columns: minmax(0, 1fr);
-        max-width: 440px;
-        gap: 24px;
-      }
-
+      body { align-items: flex-start; padding: 330px 16px 32px; }
+      /* Portrait crop of the pond; frog sits above the card. */
+      .scene { --ar: .5624; background-image: url('../../assets/hero/auth-pond-portrait.webp'); top: calc(50% - 110px); }
+      .handoff-shell { grid-template-columns: minmax(0, 1fr); max-width: 450px; gap: 14px; }
       .pond-stage { display: none; }
+      .lid-l { left: 40.9%; top: 25.1%; width: 8.4%; height: 4.7%; }
+      .lid-r { left: 48%; top: 24.8%; width: 8.4%; height: 4.7%; width: 6.4%; height: 3.4%; }
+      .lantern, .shimmer, .ripple, .sway { display: none; }
     }
 
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
-        scroll-behavior: auto !important;
-        transition-duration: .01ms !important;
-        animation-duration: .01ms !important;
-        animation-iteration-count: 1 !important;
-      }
-
-      .pond-fireflies,
-      .pond-water,
-      .frog-blink {
-        display: none;
-      }
-
-      .pond-arch img,
-      .mark,
-      .mark svg {
         animation: none !important;
-        transform: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
       }
+      .pond-firefly { opacity: .7; }
+      .frog-blink { display: none; }
     }
   </style>
 </head>
 <body>
+  <div class="scene" aria-hidden="true">
+    <span class="twinkle"></span><span class="twinkle twinkle-b"></span>
+    <span class="ripple ripple-a"></span><span class="ripple ripple-b"></span><span class="ripple ripple-c"></span><span class="ripple ripple-d"></span>
+    <span class="shimmer"></span><span class="lantern"></span>
+    <span class="lid lid-l"></span><span class="lid lid-r"></span>
+  </div>
+  <div class="pond-fireflies" aria-hidden="true">
+    <span class="pond-firefly"></span><span class="pond-firefly"></span><span class="pond-firefly"></span><span class="pond-firefly"></span>
+    <span class="pond-firefly"></span><span class="pond-firefly"></span><span class="pond-firefly"></span><span class="pond-firefly"></span>
+  </div>
   <div class="handoff-shell">
     <aside class="pond-stage" aria-label="Sylviae Moonlit Pond illustration">
-      <div class="pond-arch">
-        <img src="../../assets/hero/confirm-pond.jpg" alt="Happy illustrated Sylviae frog on a moonlit lily pad cheering with one arm raised and swirling golden fireflies" width="768" height="1029">
-        <div class="pond-water" aria-hidden="true">
-          <span class="pond-ripple" aria-hidden="true"></span>
-          <span class="pond-ripple" aria-hidden="true"></span>
-          <span class="pond-ripple" aria-hidden="true"></span>
-          <span class="pond-wave" aria-hidden="true"></span>
-          <span class="pond-wave" aria-hidden="true"></span>
-          <span class="pond-wave" aria-hidden="true"></span>
-        </div>
-        <div class="pond-fireflies" aria-hidden="true">
-          <span class="pond-firefly" aria-hidden="true"></span>
-          <span class="pond-firefly" aria-hidden="true"></span>
-          <span class="pond-firefly" aria-hidden="true"></span>
-          <span class="pond-firefly" aria-hidden="true"></span>
-          <span class="pond-firefly" aria-hidden="true"></span>
-          <span class="pond-firefly" aria-hidden="true"></span>
-        </div>
-      </div>
       <div class="pond-caption">
         <p class="pond-caption-line"><span class="pond-dot" aria-hidden="true"></span>A quiet pond for deep work.</p>
       </div>

@@ -10,7 +10,8 @@
   <title>Sylviae sign-in link</title>
   <link rel="icon" href="../../assets/icon.ico" sizes="any">
   <link rel="preload" href="../../assets/fonts/PixelifySans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="../../assets/hero/frog-arch-water.webp" as="image" type="image/webp">
+  <link rel="preload" href="../../assets/hero/auth-pond-wide.webp" as="image" type="image/webp" media="(min-width: 861px)">
+  <link rel="preload" href="../../assets/hero/auth-pond-portrait.webp" as="image" type="image/webp" media="(max-width: 860px)">
   <link rel="stylesheet" href="../../assets/auth-callback-font.css">
   <style>
     :root {
@@ -44,151 +45,87 @@
       justify-content: center;
       padding: clamp(20px, 4vw, 48px) clamp(16px, 4vw, 48px) 150px;
       overflow-x: clip;
-      background: linear-gradient(#04100c 0%, #07201a 55%, #0a2a20 100%);
+      background: #06231c;
     }
 
-    /* Night sky: two out-of-phase pixel star layers (same sprite as the landing). */
-    body::before, body::after {
-      content: '';
+    /* Full-window pond: the desktop welcome art, with stepped CSS life on top.
+       .scene is sized like background-size:cover so % overlays stay on the art. */
+    .scene {
       position: fixed;
-      inset: 0;
       z-index: 0;
+      left: 50%; top: 50%;
+      --ar: 1.7766;
+      width: max(100vw, calc(100svh * var(--ar)));
+      height: max(100svh, calc(100vw / var(--ar)));
+      transform: translate(-50%, -50%);
+      background: #06231c url('../../assets/hero/auth-pond-wide.webp') center / 100% 100% no-repeat;
+      image-rendering: pixelated;
       pointer-events: none;
-      background-image: url('../../assets/pixel-stars.svg');
-      background-size: 256px 256px;
-      opacity: .55;
-      animation: star-twinkle 2s steps(2, end) infinite alternate;
+      overflow: hidden;
     }
-    body::after {
-      background-size: 192px 192px;
-      background-position: 70px 40px;
-      opacity: .12;
-      animation: star-twinkle-b 2.6s steps(2, end) infinite alternate;
-    }
-    @keyframes star-twinkle { to { opacity: .1; } }
+    .scene > * { position: absolute; }
+
+    /* Frog idle blink: skin-coloured lids over the baked-in eyes, stepped. */
+    .lid { background: #93ab38; height: 6.4%; width: 3.7%; border-radius: 50%; border-bottom: 3px solid #1d3a16; opacity: 0; animation: blink 4.8s steps(1, end) infinite; }
+    .lid-l { left: 25.6%; top: 30.5%; }
+    .lid-r { left: 29%; top: 30%; }
+    @keyframes blink { 0%, 90%, 94%, 100% { opacity: 0; } 90.01%, 93.99% { opacity: 1; } }
+
+    /* Lantern on the pad (right of the frog) with stepped glow + shimmer reflection. */
+    .lantern { left: 38.4%; top: 55.2%; width: 8px; height: 10px; background: #f3dc7c; border: 3px solid #5a3d1c; border-top-width: 5px; }
+    .lantern::before { content: ''; position: absolute; left: -34px; top: -34px; width: 76px; height: 76px; background: radial-gradient(circle, rgba(243,220,124,.6), rgba(243,220,124,.16) 50%, transparent 72%); animation: glow-pulse 1.6s steps(3, end) infinite alternate; }
+    @keyframes glow-pulse { from { opacity: .5; } to { opacity: 1; } }
+    .shimmer { left: 27%; top: 69%; width: 8%; height: 11%; background: repeating-linear-gradient(transparent 0 6px, rgba(243,220,124,.5) 6px 8px); -webkit-mask-image: linear-gradient(transparent, #000 25%, transparent); mask-image: linear-gradient(transparent, #000 25%, transparent); animation: shimmer 1.2s steps(3, end) infinite alternate; }
+    @keyframes shimmer { from { transform: translateX(-3px); opacity: .35; } to { transform: translateX(3px); opacity: .9; } }
+
+    /* Pixel ripples: stepped scale rings around the frog pad and flowers. */
+    .ripple { border: 2px solid rgba(120, 220, 200, .55); border-radius: 50%; opacity: 0; animation: ripple 3.2s steps(4, end) infinite; }
+    .ripple-a { left: 18%; top: 61%; width: 26%; height: 7%; }
+    .ripple-b { left: 50%; top: 63%; width: 7%; height: 3.6%; animation-delay: -1s; }
+    .ripple-c { left: 62%; top: 62%; width: 7%; height: 3.6%; animation-delay: -2s; }
+    .ripple-d { left: 82%; top: 76%; width: 12%; height: 4.4%; animation-delay: -.5s; }
+    @keyframes ripple { 0% { transform: scale(.82); opacity: 0; } 25% { opacity: .8; } 100% { transform: scale(1.12); opacity: 0; } }
+
+    /* Reed/cattail sway at both bottom corners. */
+    .sway { width: 12%; height: 38%; bottom: 0; transform-origin: 50% 100%; animation: reed-sway 2.6s steps(2, end) infinite alternate; }
+    .sway-l { left: 0; }
+    .sway-r { right: 0; }
+    @keyframes reed-sway { to { transform: skewX(1.2deg); } }
+
+    /* Twinkling sparkles over the sky. */
+    .twinkle { left: 0; top: 0; width: 100%; height: 40%; background: url('../../assets/pixel-stars.svg') 0 0 / 256px 256px; opacity: .5; animation: star-twinkle 2s steps(2, end) infinite alternate; }
+    .twinkle-b { background-size: 192px 192px; background-position: 70px 40px; opacity: .15; animation: star-twinkle-b 2.6s steps(2, end) infinite alternate; }
+    @keyframes star-twinkle { to { opacity: .08; } }
     @keyframes star-twinkle-b { to { opacity: .55; } }
 
-    /* Pond band across the bottom, foliage framing the top corners. */
-    .pond-band, .foliage {
-      position: fixed;
-      pointer-events: none;
-      z-index: 0;
-      image-rendering: pixelated;
-    }
-    .pond-band {
-      left: 0; right: 0; bottom: 0;
-      height: 150px;
-      background: url('../../assets/pixel-pond-band.webp') center bottom / 100% 100% no-repeat;
-      transform-origin: center bottom;
-      animation: reed-sway 2.6s steps(2, end) infinite alternate;
-    }
-    .foliage {
-      top: -18px;
-      width: 150px; height: 155px;
-      background: url('../../assets/pixel-foliage.webp') center / contain no-repeat;
-      opacity: .85;
-      transform-origin: center top;
-      animation: leaf-sway 2.4s steps(3, end) infinite alternate;
-    }
-    .foliage-l { left: 0; }
-    .foliage-r { right: 0; transform: scaleX(-1); animation-name: leaf-sway-r; }
-    @keyframes reed-sway { to { transform: skewX(.8deg); } }
-    @keyframes leaf-sway { to { transform: translateX(3px) skewX(1.2deg); } }
-    @keyframes leaf-sway-r { from { transform: scaleX(-1); } to { transform: scaleX(-1) translateX(3px) skewX(1.2deg); } }
-
-    .handoff-shell {
-      position: relative;
-      z-index: 1;
-      width: min(100%, 1040px);
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 450px);
-      align-items: center;
-      gap: clamp(28px, 5vw, 72px);
-    }
-
-    /* Scene: the landing's pixel frog sprite (4 frog states x 8 water phases, 123x117 each), integer-scaled. */
-    .pond-stage {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 22px;
-    }
-    .pond-arch {
-      position: relative;
-      width: 369px; height: 351px;
-      max-width: 100%;
-    }
-    .pond-sprite {
-      position: absolute;
-      inset: 0;
-      background: url('../../assets/hero/frog-arch-water.webp') 0 0 / 400% 800% no-repeat;
-      image-rendering: pixelated;
-      animation: frog-sprite 3.6s steps(1, end) infinite, water-sprite 2s steps(1, end) infinite;
-    }
-    @keyframes frog-sprite {
-      0%, 8% { background-position-x: 0; } 8.01%, 10% { background-position-x: calc(100% * 2 / 3); }
-      10.01%, 30% { background-position-x: 0; } 30.01%, 55% { background-position-x: calc(100% / 3); }
-      55.01%, 57.5% { background-position-x: 100%; } 57.51%, 80% { background-position-x: calc(100% / 3); } 80.01%, 100% { background-position-x: 0; }
-    }
-    @keyframes water-sprite {
-      0% { background-position-y: 0; } 12.5% { background-position-y: calc(100% / 7); } 25% { background-position-y: calc(100% * 2 / 7); }
-      37.5% { background-position-y: calc(100% * 3 / 7); } 50% { background-position-y: calc(100% * 4 / 7); } 62.5% { background-position-y: calc(100% * 5 / 7); }
-      75% { background-position-y: calc(100% * 6 / 7); } 87.5% { background-position-y: 100%; }
-    }
-
-    /* Hop when the link is good (app can open). No JS: reads the button state. */
-    body:has(.open-app:not([hidden])) .pond-sprite { animation: frog-sprite 3.6s steps(1, end) infinite, water-sprite 2s steps(1, end) infinite, frog-hop 1.2s steps(2, end) infinite alternate; }
-    @keyframes frog-hop { to { translate: 0 -6px; } }
-
-    /* Pixel lantern on the pad: box-shadow sprite + stepped glow pulse. */
-    .lantern {
-      position: absolute;
-      left: 74%; top: 60%;
-      width: 6px; height: 6px;
-      background: #f3dc7c;
-      box-shadow: 0 -6px 0 #6b4a22, 6px -6px 0 #6b4a22, -6px -6px 0 #6b4a22, 6px 0 0 #3b2a16, -6px 0 0 #3b2a16,
-        0 6px 0 #f3dc7c, 6px 6px 0 #6b4a22, -6px 6px 0 #6b4a22;
-    }
-    .lantern::before {
-      content: '';
-      position: absolute;
-      left: -30px; top: -30px;
-      width: 66px; height: 66px;
-      background: radial-gradient(circle, rgba(243, 220, 124, .5), rgba(243, 220, 124, .14) 50%, transparent 72%);
-      animation: glow-pulse 1.6s steps(3, end) infinite alternate;
-    }
-    @keyframes glow-pulse { from { opacity: .55; } to { opacity: 1; } }
-
-    /* Fireflies: stepped drift + blink, same keyframe idea as the landing. */
-    .pond-fireflies { position: absolute; inset: -40px; pointer-events: none; }
-    .pond-firefly {
-      position: absolute;
-      width: 6px; height: 6px;
-      background: #f6e9a0;
-      box-shadow: 0 0 0 3px rgba(246, 233, 160, .22);
-      opacity: .2;
-    }
-    .pond-firefly:nth-child(1) { top: 14%; left: 12%; animation: ff-a 9s steps(9, end) infinite alternate, ff-pulse 2.2s steps(3, end) infinite alternate; }
-    .pond-firefly:nth-child(2) { top: 30%; right: 6%; animation: ff-b 11s steps(11, end) -3s infinite alternate, ff-pulse 3s steps(3, end) -1s infinite alternate; }
-    .pond-firefly:nth-child(3) { bottom: 26%; left: 4%; animation: ff-c 10s steps(10, end) -5s infinite alternate, ff-pulse 2.6s steps(3, end) -2s infinite alternate; }
-    .pond-firefly:nth-child(4) { top: 58%; right: 14%; animation: ff-a 12s steps(12, end) -2s infinite alternate, ff-pulse 3.4s steps(3, end) infinite alternate; }
-    .pond-firefly:nth-child(5) { top: 8%; left: 52%; animation: ff-b 8s steps(8, end) -6s infinite alternate, ff-pulse 2s steps(3, end) -1s infinite alternate; }
-    .pond-firefly:nth-child(6) { bottom: 14%; left: 30%; animation: ff-c 13s steps(13, end) -4s infinite alternate, ff-pulse 2.8s steps(3, end) -2s infinite alternate; }
+    /* Fireflies over the whole window (viewport-based, not the scene). */
+    .pond-fireflies { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+    .pond-firefly { position: absolute; width: 6px; height: 6px; background: #f6e9a0; box-shadow: 0 0 0 3px rgba(246,233,160,.22); opacity: .2; }
+    .pond-firefly:nth-child(1) { top: 20%; left: 12%; animation: ff-a 9s steps(9, end) infinite alternate, ff-pulse 2.2s steps(3, end) infinite alternate; }
+    .pond-firefly:nth-child(2) { top: 14%; left: 64%; animation: ff-b 11s steps(11, end) -3s infinite alternate, ff-pulse 3s steps(3, end) -1s infinite alternate; }
+    .pond-firefly:nth-child(3) { top: 56%; left: 8%; animation: ff-c 10s steps(10, end) -5s infinite alternate, ff-pulse 2.6s steps(3, end) -2s infinite alternate; }
+    .pond-firefly:nth-child(4) { top: 38%; left: 90%; animation: ff-a 12s steps(12, end) -2s infinite alternate, ff-pulse 3.4s steps(3, end) infinite alternate; }
+    .pond-firefly:nth-child(5) { top: 8%; left: 40%; animation: ff-b 8s steps(8, end) -6s infinite alternate, ff-pulse 2s steps(3, end) -1s infinite alternate; }
+    .pond-firefly:nth-child(6) { top: 72%; left: 34%; animation: ff-c 13s steps(13, end) -4s infinite alternate, ff-pulse 2.8s steps(3, end) -2s infinite alternate; }
+    .pond-firefly:nth-child(7) { top: 80%; left: 78%; animation: ff-a 10s steps(10, end) -7s infinite alternate, ff-pulse 2.4s steps(3, end) -1.5s infinite alternate; }
+    .pond-firefly:nth-child(8) { top: 46%; left: 48%; animation: ff-b 9s steps(9, end) -1s infinite alternate, ff-pulse 3.2s steps(3, end) -.5s infinite alternate; }
     @keyframes ff-a { to { translate: 40px -30px; } }
     @keyframes ff-b { to { translate: -44px 26px; } }
     @keyframes ff-c { to { translate: 30px 34px; } }
     @keyframes ff-pulse { 0% { opacity: .15; } 100% { opacity: .95; } }
 
-    .pond-caption { text-align: center; }
-    .pond-caption-line {
-      margin: 0;
-      display: inline-flex;
+    .handoff-shell {
+      position: relative;
+      z-index: 1;
+      width: min(100%, 1080px);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 450px);
       align-items: center;
-      gap: 10px;
-      font-family: var(--font-pixel);
-      font-size: 17px;
-      color: var(--ink);
+      gap: clamp(28px, 5vw, 72px);
     }
+    .pond-stage { display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; min-height: 520px; padding-left: clamp(0px, 3vw, 40px); }
+    .pond-caption { text-align: left; }
+    .pond-caption-line { margin: 0; display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-pixel); font-size: 17px; color: var(--ink); text-shadow: 2px 2px 0 #03130f; }
     .pond-dot { width: 8px; height: 8px; background: var(--gold); box-shadow: 0 0 0 3px rgba(240, 217, 131, .25); animation: ff-pulse 1.8s steps(3, end) infinite alternate; }
 
     /* Card column */
@@ -207,7 +144,8 @@
       padding: clamp(24px, 6vw, 40px);
       border: 4px solid var(--line);
       border-radius: 0;
-      background: var(--surface);
+      background: rgba(6, 24, 18, .78);
+      -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px);
       box-shadow: inset 2px 2px 0 #e3f2a0, 4px 4px 0 #294525, 8px 8px 0 #03130f;
       text-align: center;
     }
@@ -292,16 +230,17 @@
       font-size: 18px;
       text-underline-offset: 6px;
     }
-    .card-footnote { margin: 0; font-size: 13px; color: var(--muted2); text-align: center; }
+    .card-footnote { margin: 0; text-shadow: 2px 2px 0 #03130f; font-size: 13px; color: var(--muted2); text-align: center; }
 
     @media (max-width: 860px) {
-      body { align-items: flex-start; padding-top: 24px; }
+      body { align-items: flex-start; padding: 330px 16px 32px; }
+      /* Portrait crop of the pond; frog sits above the card. */
+      .scene { --ar: .5624; background-image: url('../../assets/hero/auth-pond-portrait.webp'); top: calc(50% - 110px); }
       .handoff-shell { grid-template-columns: minmax(0, 1fr); max-width: 450px; gap: 14px; }
-      /* Frog scene stacks above the card at 2x. */
-      .pond-arch { width: 246px; height: 234px; }
-      .lantern { transform: scale(.667); transform-origin: 0 0; }
-      .pond-stage { gap: 10px; }
-      .foliage { width: 96px; height: 100px; }
+      .pond-stage { display: none; }
+      .lid-l { left: 40.9%; top: 25.1%; width: 8.4%; height: 4.7%; }
+      .lid-r { left: 48%; top: 24.8%; width: 8.4%; height: 4.7%; width: 6.4%; height: 3.4%; }
+      .lantern, .shimmer, .ripple, .sway { display: none; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -310,26 +249,24 @@
         transition: none !important;
         scroll-behavior: auto !important;
       }
-      .foliage-r { transform: scaleX(-1); }
       .pond-firefly { opacity: .7; }
       .frog-blink { display: none; }
     }
   </style>
 </head>
 <body>
-  <div class="pond-band" aria-hidden="true"></div>
-  <div class="foliage foliage-l" aria-hidden="true"></div>
-  <div class="foliage foliage-r" aria-hidden="true"></div>
+  <div class="scene" aria-hidden="true">
+    <span class="twinkle"></span><span class="twinkle twinkle-b"></span>
+    <span class="ripple ripple-a"></span><span class="ripple ripple-b"></span><span class="ripple ripple-c"></span><span class="ripple ripple-d"></span>
+    <span class="shimmer"></span><span class="lantern"></span>
+    <span class="lid lid-l"></span><span class="lid lid-r"></span>
+  </div>
+  <div class="pond-fireflies" aria-hidden="true">
+    <span class="pond-firefly"></span><span class="pond-firefly"></span><span class="pond-firefly"></span><span class="pond-firefly"></span>
+    <span class="pond-firefly"></span><span class="pond-firefly"></span><span class="pond-firefly"></span><span class="pond-firefly"></span>
+  </div>
   <div class="handoff-shell">
     <aside class="pond-stage" aria-label="Sylviae Moonlit Pond illustration">
-      <div class="pond-arch">
-        <div class="pond-sprite" role="img" aria-label="Happy illustrated Sylviae frog on a moonlit lily pad cheering with one arm raised and swirling golden fireflies"></div>
-        <span class="lantern" aria-hidden="true"></span>
-        <div class="pond-fireflies" aria-hidden="true">
-          <span class="pond-firefly"></span><span class="pond-firefly"></span><span class="pond-firefly"></span>
-          <span class="pond-firefly"></span><span class="pond-firefly"></span><span class="pond-firefly"></span>
-        </div>
-      </div>
       <div class="pond-caption">
         <p class="pond-caption-line"><span class="pond-dot" aria-hidden="true"></span>A quiet pond for deep work.</p>
       </div>

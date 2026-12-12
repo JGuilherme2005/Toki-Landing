@@ -125,62 +125,37 @@ if (typeof window !== 'undefined') {
     document.getElementById('hint').textContent = 'If Sylviae is unavailable or the link doesn’t open it, return to the app and request a fresh link.';
   }
 
-  // Subtle cursor-tracking eyes & irregular organic blinking for the canonical frog mark.
+  // The scene frog's pose follows the state through body[data-state] (CSS picks the sprite).
+  if (document.body && typeof document.body.setAttribute === 'function') {
+    document.body.setAttribute('data-state', state.kind);
+  }
+
   const reducedMotion = typeof window.matchMedia === 'function'
     && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const mark = document.getElementById('frog-mark');
-  const pupilL = document.getElementById('frog-pupil-l');
-  const pupilR = document.getElementById('frog-pupil-r');
   if (mark && state.canOpenApp && typeof mark.setAttribute === 'function') {
     mark.setAttribute('data-celebrate', 'true');
   }
-  if (!reducedMotion && mark && pupilL && pupilR && typeof window.addEventListener === 'function') {
-    let raf = 0;
-    let pointerX = 0;
-    let pointerY = 0;
-    const updateEyes = () => {
-      raf = 0;
-      const rect = mark.getBoundingClientRect();
-      const cx = rect.left + rect.width * 0.5;
-      const cy = rect.top + rect.height * 0.34;
-      const vx = pointerX - cx;
-      const vy = pointerY - cy;
-      const dist = Math.hypot(vx, vy) || 1;
-      const strength = dist / (dist + 110);
-      const dx = (vx / dist) * 52 * strength;
-      const dy = Math.max(-24, Math.min(34, (vy / dist) * 38 * strength));
-      const transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
-      pupilL.style.transform = transform;
-      pupilR.style.transform = transform;
-    };
-    window.addEventListener('pointermove', (event) => {
-      pointerX = event.clientX;
-      pointerY = event.clientY;
-      if (!raf && typeof window.requestAnimationFrame === 'function') {
-        raf = window.requestAnimationFrame(updateEyes);
-      }
-    }, { passive: true });
 
-    // Irregular organic blink scheduler (2.4s-6.6s jitter + occasional double-blink).
-    const blinkGroup = typeof mark.querySelector === 'function' ? mark.querySelector('.frog-blink') : null;
-    if (blinkGroup && typeof window.setTimeout === 'function') {
-      const doBlink = (thenDouble) => {
-        blinkGroup.classList.add('is-blinking');
-        window.setTimeout(() => {
-          blinkGroup.classList.remove('is-blinking');
-          if (thenDouble) {
-            window.setTimeout(() => doBlink(false), 140);
-          } else {
-            scheduleNextBlink();
-          }
-        }, 125);
-      };
-      const scheduleNextBlink = () => {
-        const delay = 2400 + Math.random() * 4200;
-        const doubleBlink = Math.random() < 0.22;
-        window.setTimeout(() => doBlink(doubleBlink), delay);
-      };
-      window.setTimeout(() => doBlink(false), 1800 + Math.random() * 1400);
-    }
+  // Irregular organic blink scheduler (2.4s-6.6s jitter + occasional double-blink).
+  const blinkGroup = document.getElementById('frog-blink');
+  if (!reducedMotion && blinkGroup && typeof window.setTimeout === 'function') {
+    const doBlink = (thenDouble) => {
+      blinkGroup.classList.add('is-blinking');
+      window.setTimeout(() => {
+        blinkGroup.classList.remove('is-blinking');
+        if (thenDouble) {
+          window.setTimeout(() => doBlink(false), 140);
+        } else {
+          scheduleNextBlink();
+        }
+      }, 125);
+    };
+    const scheduleNextBlink = () => {
+      const delay = 2400 + Math.random() * 4200;
+      const doubleBlink = Math.random() < 0.22;
+      window.setTimeout(() => doBlink(doubleBlink), delay);
+    };
+    window.setTimeout(() => doBlink(false), 1800 + Math.random() * 1400);
   }
 }

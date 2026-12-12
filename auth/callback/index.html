@@ -73,19 +73,14 @@
     }
     .scene > * { position: absolute; image-rendering: pixelated; }
 
-    /* Pose sheet: 3 columns (calm, thumbs-up, concerned) x 2 rows (pose, closed eyes). */
+    /* Pose sheet (owner's pixel-art sprites on a pixel lily pad): reading, thumbs-up, concerned, waving. */
     body { --pose: 0; }
     body[data-state="ready"], body[data-state="confirmed"], body[data-state="recovery"] { --pose: 1; }
     body[data-state="expired"], body[data-state="error"] { --pose: 2; }
 
-    .frog-anchor { left: 31.25%; top: 61.3%; width: calc(140 * var(--px)); aspect-ratio: 140 / 117; transform: translate(-50%, -83.8%); }
+    .frog-anchor { left: 31.25%; top: 61.3%; width: calc(140 * var(--px)); aspect-ratio: 140 / 132; transform: translate(-50%, -84.8%); }
     .frog-float { position: absolute; inset: 0; animation: float-bob 5.6s infinite; }
-    .frog, .frog-blink {
-      position: absolute; inset: 0;
-      background: url('../../assets/auth/frog-poses.png') calc(var(--pose) * 50%) 0 / 300% 200% no-repeat;
-    }
-    .frog-blink { background-position: calc(var(--pose) * 50%) 100%; opacity: 0; }
-    .frog-blink.is-blinking { opacity: 1; }
+    .frog { position: absolute; inset: 0; background: url('../../assets/auth/frog-poses.png') calc(var(--pose) * 33.3333%) 0 / 400% 100% no-repeat; }
     /* Eased whole-pixel bob: ~3 screen px up and back, steps get longer near the top. */
     @keyframes float-bob {
       0%, 100% { translate: 0 0; }
@@ -291,7 +286,7 @@
       }
       .pond-firefly { opacity: .7; }
       .star { opacity: .6; }
-      .frog-blink, .pad-ripple, .ripple, .fish, .dragonfly { display: none; }
+      .pad-ripple, .ripple, .fish, .dragonfly { display: none; }
     }
   </style>
 </head>
@@ -306,7 +301,7 @@
     <span class="shimmer"></span><span class="reflect"></span>
     <span class="pad-ripple"></span><span class="pad-ripple pad-ripple-b"></span>
     <span class="fish"></span>
-    <div class="frog-anchor"><div class="frog-float"><span class="frog"></span><span class="frog-blink" id="frog-blink"></span></div></div>
+    <div class="frog-anchor"><div class="frog-float"><span class="frog"></span></div></div>
     <span class="dragonfly"></span>
   </div>
   <div class="pond-fireflies" aria-hidden="true">

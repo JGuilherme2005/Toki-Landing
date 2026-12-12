@@ -130,32 +130,8 @@ if (typeof window !== 'undefined') {
     document.body.setAttribute('data-state', state.kind);
   }
 
-  const reducedMotion = typeof window.matchMedia === 'function'
-    && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const mark = document.getElementById('frog-mark');
   if (mark && state.canOpenApp && typeof mark.setAttribute === 'function') {
     mark.setAttribute('data-celebrate', 'true');
-  }
-
-  // Irregular organic blink scheduler (2.4s-6.6s jitter + occasional double-blink).
-  const blinkGroup = document.getElementById('frog-blink');
-  if (!reducedMotion && blinkGroup && typeof window.setTimeout === 'function') {
-    const doBlink = (thenDouble) => {
-      blinkGroup.classList.add('is-blinking');
-      window.setTimeout(() => {
-        blinkGroup.classList.remove('is-blinking');
-        if (thenDouble) {
-          window.setTimeout(() => doBlink(false), 140);
-        } else {
-          scheduleNextBlink();
-        }
-      }, 125);
-    };
-    const scheduleNextBlink = () => {
-      const delay = 2400 + Math.random() * 4200;
-      const doubleBlink = Math.random() < 0.22;
-      window.setTimeout(() => doBlink(doubleBlink), delay);
-    };
-    window.setTimeout(() => doBlink(false), 1800 + Math.random() * 1400);
   }
 }

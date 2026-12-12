@@ -5,6 +5,8 @@ mascot (frog-poses.png) can float on its own lily pad.
 
 Usage: python -I scripts/make-auth-pond.py <pond-wide-src> <pond-portrait-src> <out-dir>
 Needs numpy, Pillow and opencv-python. Sources = the original baked-frog art.
+Note: the frog hole mask comes from the first-round pixelised frog sheet (git history of
+assets/auth/frog-poses.png); the current sheet is built by build-auth-frog-sheet.py.
 """
 import sys, os, cv2, numpy as np
 from PIL import Image

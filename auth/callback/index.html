@@ -59,7 +59,7 @@
       left: 50%; top: 50%;
       --ar: 1.7766;
       /* one sprite pixel of the frog = 4 art pixels, snapped to whole screen pixels */
-      --px: 3px;
+      --px: 4px;
       width: max(100vw, calc(100svh * var(--ar)));
       height: max(100svh, calc(100vw / var(--ar)));
       transform: translate(-50%, -50%);
@@ -69,7 +69,7 @@
       overflow: hidden;
     }
     @supports (width: round(3.2px, 1px)) {
-      .scene { --px: round(calc(max(100vw, 100svh * 1.7766) * 4 / 1920), 1px); }
+      .scene { --px: round(calc(max(100vw, 100svh * 1.7766) * 5.2 / 1920), 1px); }
     }
     .scene > * { position: absolute; image-rendering: pixelated; }
 
@@ -107,7 +107,7 @@
     }
 
     /* Pad-edge ripples in time with the bob (a ring leaves the pad as it settles). */
-    .pad-ripple { left: 31.7%; top: 60.4%; width: 30.2%; height: 7.4%; transform: translateX(-50%); border: 2px solid rgba(120, 220, 200, .5); border-radius: 50%; opacity: 0; animation: pad-ring 5.6s steps(6, end) infinite; }
+    .pad-ripple { left: 31.7%; top: calc(61.3% - 7.5 * var(--px)); width: calc(143 * var(--px)); height: calc(27 * var(--px)); transform: translateX(-50%); border: 2px solid rgba(120, 220, 200, .5); border-radius: 50%; opacity: 0; animation: pad-ring 5.6s steps(6, end) infinite; }
     .pad-ripple-b { animation-delay: -2.8s; border-color: rgba(120, 220, 200, .3); }
     @keyframes pad-ring { 0%, 70% { transform: translateX(-50%) scale(.94); opacity: 0; } 76% { opacity: .75; } 100% { transform: translateX(-50%) scale(1.1); opacity: 0; } }
     /* Moon reflection: a soft copy of the baked reflection drifting opposite to the frog. */
@@ -273,7 +273,7 @@
       .scene { --ar: .5624; --px: 2px; background-image: url('../../assets/auth/pond-portrait.webp'); top: calc(50% - 110px); }
       .handoff-shell { max-width: 450px; margin: 0 auto; }
       .frog-anchor { left: 51.3%; top: 42.8%; }
-      .pad-ripple { left: 50.6%; top: 41.8%; width: 49%; height: 4.6%; }
+      .pad-ripple { left: 50.6%; top: calc(42.8% - 7.5 * var(--px)); }
       .leaf-l { width: 34.3%; height: 14%; background-image: url('../../assets/auth/leaves-pl.webp'); }
       .leaf-r { left: 73.7%; top: .5%; width: 26.3%; height: 14.2%; background-image: url('../../assets/auth/leaves-pr.webp'); }
       .reflect, .shimmer, .ripple, .fish, .reeds-l, .reeds-r, .lily, .moonglow { display: none; }

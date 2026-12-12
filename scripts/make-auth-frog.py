@@ -67,16 +67,18 @@ def rect(a,x0,y0,x1,y1,col): m=np.zeros((H,W),bool); m[y0:y1+1,x0+OX:x1+OX+1]=Tr
 # ---- thumbs-up arm
 th=newlayer()
 poly(th,[(8,62),(18,62),(25,57),(25,69),(17,70),(8,67)],SW)        # elbow / upper arm
-rect(th,9,50,18,63,SW)                                              # forearm
-rect(th,16,51,18,66,SWD); rect(th,9,54,10,62,SWL)
-rect(th,9,50,18,52,CUFF); rect(th,9,50,18,50,SWL)
+rect(th,9,53,18,63,SW)                                              # forearm
+rect(th,16,54,18,66,SWD); rect(th,9,57,10,62,SWL)
+rect(th,9,53,18,55,CUFF); rect(th,9,53,18,53,SWL)
 poly(th,[(18,62),(25,60),(25,68),(18,68)],SWD)
-rect(th,7,41,19,49,SKIN)                                            # fist
-rect(th,7,47,19,49,SKING)
-for x in (11,14,17): rect(th,x,44,x,48,SKIND)                      # curled fingers
-rect(th,8,34,12,41,SKIN); rect(th,12,35,12,40,SKING)               # thumb up (short, chunky)
-rect(th,9,33,11,33,SKIN); rect(th,9,34,10,35,HL)
-rect(th,13,41,19,42,HL)
+# closed fist: 4 stacked finger knuckles on the right, thumb up on the left
+rect(th,7,41,19,52,SKIN); rect(th,7,50,19,52,SKING)
+for y in (44,47,50): rect(th,13,y,19,y,SKIND)                       # knuckle separations
+rect(th,13,41,19,41,HL)
+rect(th,8,31,12,41,SKIN); rect(th,12,32,12,40,SKING)               # thumb pointing up
+rect(th,9,30,11,30,SKIN); rect(th,9,31,10,33,HL)
+rect(th,13,35,13,41,LINE)                                           # gap between thumb and fingers
+rect(th,7,44,12,44,SKIND)                                           # thumb base crease
 # ---- resting arm: sleeve bends out at the elbow, hand rests on the left knee
 rs=newlayer()
 poly(rs,[(24,50),(27,52),(27,72),(21,73),(15,70),(14,62),(18,56)],SW)
@@ -115,12 +117,17 @@ def worried(img):
         out[y,x+OX,:3]=hexc(c); out[y,x+OX,3]=255
     return out
 def eyes_clean(img):
+    # one thin dark outline: ring = 1px just outside the cream; any 2nd olive ring -> skin
     out=img.copy()
     L,R=eye_masks(out)
     for M in (L,R):
-        er=cv2.erode(M.astype(np.uint8),np.ones((3,3),np.uint8))>0
-        rim=M&~er
-        out[rim,:3]=LINE   # crisp 1px eye outline
+        m=M.astype(np.uint8)
+        d1=cv2.dilate(m,np.ones((3,3),np.uint8))>0
+        d2=cv2.dilate(m,np.ones((5,5),np.uint8))>0
+        ring=d1&~M; ring2=d2&~d1
+        olive=(out[...,:3].astype(int).sum(-1)<420)&(out[...,3]>0)&(out[...,1]>out[...,2]+20)
+        out[ring2&olive&(out[...,0]<150),:3]=SKIN
+        out[ring&(out[...,3]>0),:3]=LINE
     return out
 def comp(layers):
     out=newlayer()

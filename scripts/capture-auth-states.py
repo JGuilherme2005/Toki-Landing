@@ -17,7 +17,7 @@ STATES = {
     "expired": ("?error_code=otp_expired", False),
     "error": ("?error=access_denied", False),
 }
-SIZES = {"1280x800": (1280, 800, 1), "390x844": (390, 844, 2)}
+SIZES = {"1280x800": (1280, 800, 1), "1366x768": (1366, 768, 1), "390x844": (390, 844, 2)}
 
 async def main(base, out, label):
     out = Path(out); out.mkdir(parents=True, exist_ok=True)
